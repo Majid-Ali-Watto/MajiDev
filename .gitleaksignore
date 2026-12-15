@@ -1,0 +1,3 @@
+# A Firebase user id inside Firestore security rules: an identifier, not a credential (reviewed).
+2f24ec76a2dccd14a2c9de1d24f4f3041ca5b105:firestore.rules:generic-api-key:12
+57c2a295c1b8b3e40090b8362f8985d7c0c0f90a:firestore.rules:generic-api-key:9
