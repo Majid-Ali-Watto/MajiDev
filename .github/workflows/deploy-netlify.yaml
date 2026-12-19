@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - latest-ui
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+      - ".claude/**"
   workflow_dispatch:
 
 permissions:
