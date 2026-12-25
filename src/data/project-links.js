@@ -77,7 +77,7 @@ export const projects = [
   {
     title: "Kharchafy — Group Expense, Loans, and Personal Budget Hub",
     link: "https://kharchafy-khata-application.vercel.app/",
-    gLink: "https://github.com/Majid-Ali-Watto/group-expense-tracker",
+    gLink: "https://github.com/Majid-Ali-Watto/Kharchafy",
     imgURL: "/kharchafy.webp",
     description:
       "Kharchafy is a Vue 3 + Pinia single-page app for running small-group or household finances. It keeps shared expenses, shared loans, personal loans, and personal salary budgets in one place, backed by Cloud Firestore and Cloudinary for receipt storage. Every sensitive change flows through member approvals, so nothing destructive happens without consensus.",
@@ -106,7 +106,7 @@ export const projects = [
   {
     title: "Mobile - Bandencentrale",
     link: "https://plattebandauto.be/",
-    gLink: "https://github.com/Majid-Ali-Watto/Mobile-Bandencentrale.git",
+    gLink: null,
     imgURL: "/mobile-banden.webp",
     description:
       "This web app uses Google Maps, Email and WhatsApp Services to order tyres and vehicle related services in Belgium.",
@@ -160,7 +160,7 @@ export const projects = [
   {
     title: "Blogs",
     link: "https://basic-blog-app.netlify.app/",
-    gLink: "https://github.com/Majid-Ali-Watto/Basic-Blogs.git",
+    gLink: null,
     imgURL: "/blogs.webp",
     description:
       "This web app is developed for showing diffrent articles of different Indonesian topics.",
@@ -170,7 +170,7 @@ export const projects = [
   {
     title: "Images Gallery",
     link: "https://picsforu.netlify.app/",
-    gLink: "https://github.com/Majid-Ali-Watto/Loader-PicsAPI.git",
+    gLink: null,
     imgURL: "/picsforu.webp",
     description:
       "Pictures are fetched from picsum, being displayed as Gallery, user can download them.",
