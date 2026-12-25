@@ -12,7 +12,7 @@ export const projects = [
   },
   {
     title: "Tarekat Marketplace",
-    link: "https://example.com/",
+    link: null,
     gLink: null,
     imgURL: "/tarekat.webp",
     description:
@@ -36,7 +36,7 @@ export const projects = [
   },
   {
     title: "Merath — Islamic Inheritance Platform",
-    link: "https://example.com/",
+    link: null,
     gLink: null,
     imgURL: "/merath.webp",
     description:
