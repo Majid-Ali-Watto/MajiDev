@@ -39,20 +39,19 @@
 ## 💼 Experience
 
 ### Senior Software Engineer (I) · [AZM Development](https://www.linkedin.com/company/azm-development/)
-`Sep 2025 – Present` · Islamabad
+**Sep 2025 – Present** · Islamabad
 
-- **[Tarekat Marketplace](https://example.com/)** (Full Stack): multi-tenant service marketplace. Vue.js / Nuxt.js SSR frontend with a shared TypeScript component library and Elasticsearch search; Python / FastAPI microservices over REST and gRPC; event-driven workflows with Kafka; MSSQL + SQLAlchemy; Redis caching; Docker behind Kong API Gateway; Prometheus, Grafana and ELK Stack observability; GitHub Actions CI/CD.
-- **[Merath](https://example.com/)**: Islamic inheritance distribution platform for Saudi Arabia. Fixed production bugs and refactored Pinia state management in the Support Squad.
+`Vue` `Nuxt` `TypeScript` `Pinia` `Python` `FastAPI` `gRPC` `Kafka` `SQL Server` `SQLAlchemy` `Elasticsearch` `Redis` `Docker` `Kong` `Prometheus` `Grafana` `ELK` `GitHub Actions`
 
 ### Full Stack Web Developer · Aslase Pvt Ltd
-`Apr 2025 – Sep 2025` · Lahore
+**Apr 2025 – Sep 2025** · Lahore
 
-- **Mabadla (Takafo+) Hiring Platform**: reusable Vue 3 + TypeScript components, end-to-end document verification workflows, streamlined multi-step recruiter and candidate flows, complex Vuetify form validation.
+`Vue 3` `Composition API` `TypeScript` `Vuetify` `Form validation`
 
 ### Full Stack Web Developer · Teresol Pvt Ltd
-`Oct 2022 – Apr 2025` · Islamabad
+**Oct 2022 – Apr 2025** · Islamabad
 
-- **Bank Al-Habib Limited Core Banking System**: led the frontend migration from legacy Java to Vue.js and React.js, architected a Micro Front-end setup with Module Federation, built a shared component library used across squads, designed Node.js / Express.js APIs, and mentored junior developers.
+`Vue` `React` `Micro front ends` `Module Federation` `Node.js` `Express` `REST APIs` `Agile / Scrum` `Mentoring`
 
 ---
 
@@ -62,8 +61,6 @@
 |:-:|---|---|---|
 | <img src="public/dockcrate.png" width="140" alt="Dockcrate" /> | **Dockcrate**<br/>CLI and web app that generates Dockerfiles, Docker Compose, CI/CD pipelines and deployment configs for new projects. | Node.js, Next.js, React, Docker | [Live](https://dockcrate.vercel.app/) · [Code](https://github.com/Majid-Ali-Watto/Dockcrate) |
 | <img src="https://opengraph.githubassets.com/1/Majid-Ali-Watto/shadowdev" width="140" alt="ShadowDev" /> | **ShadowDev**<br/>AI team server that automates Jira workflows: Claude Code analyzes assigned tasks, changes the repos, runs sandbox tests and opens a PR with the developer's own GitHub token. | Python, JavaScript, Claude, Jira, GitHub, Slack | [Code](https://github.com/Majid-Ali-Watto/shadowdev) |
-| <img src="public/tarekat.webp" width="140" alt="Tarekat Marketplace" /> | **Tarekat Marketplace**<br/>Multi-tenant service marketplace with bidding, workflows and payments. | Nuxt.js, TypeScript, FastAPI, gRPC, Kafka, MSSQL, Redis, Kong | [Live](https://example.com/) |
-| <img src="public/merath.webp" width="140" alt="Merath" /> | **Merath**<br/>Islamic inheritance platform for Saudi Arabia, under the Ministry of Justice. | Vue.js, Nuxt.js, Pinia, TypeScript | [Live](https://example.com/) |
 | <img src="public/kharchafy.webp" width="140" alt="Kharchafy" /> | **Kharchafy**<br/>Group expenses, loans and personal budgets, with member approvals for every sensitive change. | Vue.js, Pinia, Firestore, Cloudinary, Express.js | [Live](https://kharchafy-khata-application.vercel.app/) · [Code](https://github.com/Majid-Ali-Watto/group-expense-tracker) |
 | <img src="public/flow-recorder.webp" width="140" alt="Flow Recorder" /> | **Flow Recorder**<br/>Chrome extension that records API traffic and user interactions, with screenshots, video and export. | JavaScript, Chrome Extensions | [Code](https://github.com/Majid-Ali-Watto/flow-recorder-fe-and-apis) |
 | <img src="public/api-mock-manager.webp" width="140" alt="API Mock Manager" /> | **API Mock Manager**<br/>Manifest V3 extension for mocking API responses right in the browser. | Vue.js, IndexedDB | [Code](https://github.com/Majid-Ali-Watto/api-mock-manager-extension) |
