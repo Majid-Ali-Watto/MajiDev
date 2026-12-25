@@ -61,13 +61,13 @@
 |:-:|---|---|---|
 | <img src="public/dockcrate.png" width="140" alt="Dockcrate" /> | **Dockcrate**<br/>CLI and web app that generates Dockerfiles, Docker Compose, CI/CD pipelines and deployment configs for new projects. | Node.js, Next.js, React, Docker | [Live](https://dockcrate.vercel.app/) · [Code](https://github.com/Majid-Ali-Watto/Dockcrate) |
 | <img src="https://opengraph.githubassets.com/1/Majid-Ali-Watto/shadowdev" width="140" alt="ShadowDev" /> | **ShadowDev**<br/>AI team server that automates Jira workflows: Claude Code analyzes assigned tasks, changes the repos, runs sandbox tests and opens a PR with the developer's own GitHub token. | Python, JavaScript, Claude, Jira, GitHub, Slack | [Code](https://github.com/Majid-Ali-Watto/shadowdev) |
-| <img src="public/kharchafy.webp" width="140" alt="Kharchafy" /> | **Kharchafy**<br/>Group expenses, loans and personal budgets, with member approvals for every sensitive change. | Vue.js, Pinia, Firestore, Cloudinary, Express.js | [Live](https://kharchafy-khata-application.vercel.app/) · [Code](https://github.com/Majid-Ali-Watto/group-expense-tracker) |
+| <img src="public/kharchafy.webp" width="140" alt="Kharchafy" /> | **Kharchafy**<br/>Group expenses, loans and personal budgets, with member approvals for every sensitive change. | Vue.js, Pinia, Firestore, Cloudinary, Express.js | [Live](https://kharchafy-khata-application.vercel.app/) · [Details](https://github.com/Majid-Ali-Watto/Kharchafy) |
 | <img src="public/flow-recorder.webp" width="140" alt="Flow Recorder" /> | **Flow Recorder**<br/>Chrome extension that records API traffic and user interactions, with screenshots, video and export. | JavaScript, Chrome Extensions | [Code](https://github.com/Majid-Ali-Watto/flow-recorder-fe-and-apis) |
 | <img src="public/api-mock-manager.webp" width="140" alt="API Mock Manager" /> | **API Mock Manager**<br/>Manifest V3 extension for mocking API responses right in the browser. | Vue.js, IndexedDB | [Code](https://github.com/Majid-Ali-Watto/api-mock-manager-extension) |
 | <img src="https://opengraph.githubassets.com/1/Majid-Ali-Watto/youtube-split-scroll" width="140" alt="YouTube Split Scroll" /> | **YouTube Split Scroll**<br/>Browser extension that puts comments beside the video with independent scrolling, keeping the player, title and actions docked. | JavaScript, CSS, Chrome Extensions | [Code](https://github.com/Majid-Ali-Watto/youtube-split-scroll) |
 | <img src="public/docker-control-panel.webp" width="140" alt="Docker Control Panel" /> | **Docker Control Panel**<br/>Linux GUI for containers, images, volumes, networks, Compose projects and live stats. | Python, PyQt5, Docker | [Code](https://github.com/Majid-Ali-Watto/docker-control-panel-linux) |
 | <img src="public/linux-gui-helper.svg" width="140" alt="Linux GUI Command Helper" /> | **Linux GUI Command Helper**<br/>Desktop app for system commands, folders, Git repositories and NPM config. | React, Electron.js, Node.js | [Code](https://github.com/Majid-Ali-Watto/office-helper-react-vite-electron) |
-| <img src="public/mobile-banden.webp" width="140" alt="Mobile Bandencentrale" /> | **Mobile Bandencentrale**<br/>Order tyres and vehicle services in Belgium, with Google Maps, email and WhatsApp. | React, Tailwind CSS, Formik, Google Maps | [Live](https://plattebandauto.be/) · [Code](https://github.com/Majid-Ali-Watto/Mobile-Bandencentrale) |
+| <img src="public/mobile-banden.webp" width="140" alt="Mobile Bandencentrale" /> | **Mobile Bandencentrale**<br/>Order tyres and vehicle services in Belgium, with Google Maps, email and WhatsApp. | React, Tailwind CSS, Formik, Google Maps | [Live](https://plattebandauto.be/) |
 
 <details>
 <summary><b>More projects</b></summary>
@@ -78,8 +78,8 @@
 | HTTP Status Codes Explorer | Explore HTTP status codes, meanings and examples | [Live](https://httpstatuscodesexplorer.vercel.app/) · [Code](https://github.com/Majid-Ali-Watto/http-status-codes-explorer) |
 | World Countries | Countries with their key data | [Live](https://worldcountrieslist.netlify.app/) · [Code](https://github.com/Majid-Ali-Watto/world-countries) |
 | Git Factory | Everyday Git commands in one place | [Live](https://git-factory.netlify.app/) · [Code](https://github.com/Majid-Ali-Watto/Git-factory) |
-| Blogs | Articles on Indonesian topics | [Live](https://basic-blog-app.netlify.app/) · [Code](https://github.com/Majid-Ali-Watto/Basic-Blogs) |
-| Images Gallery | Picsum photo gallery with downloads | [Live](https://picsforu.netlify.app/) · [Code](https://github.com/Majid-Ali-Watto/Loader-PicsAPI) |
+| Blogs | Articles on Indonesian topics | [Live](https://basic-blog-app.netlify.app/) |
+| Images Gallery | Picsum photo gallery with downloads | [Live](https://picsforu.netlify.app/) |
 
 </details>
 
