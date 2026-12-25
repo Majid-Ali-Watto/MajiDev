@@ -1,3 +1,6 @@
 # A Firebase user id inside Firestore security rules: an identifier, not a credential (reviewed).
-2f24ec76a2dccd14a2c9de1d24f4f3041ca5b105:firestore.rules:generic-api-key:12
-57c2a295c1b8b3e40090b8362f8985d7c0c0f90a:firestore.rules:generic-api-key:9
+8507275a2214ed9dfffd22a61a68a183830dd9cf:firestore.rules:generic-api-key:12
+e7edef8313259f50792397e2cedc78a7489b53c0:firestore.rules:generic-api-key:9
+# The same id in commits that only old pull requests still hold.
+daff8cdc51c3b14027297e44934ef45ea32d56bf:firestore.rules:generic-api-key:12
+4807e62a045d9dcb60dceef0a2d11e7541bf3dec:firestore.rules:generic-api-key:9
