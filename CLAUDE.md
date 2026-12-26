@@ -67,7 +67,7 @@ Facts about Majid (job title, company, skills, projects, dates, contact links, t
 | `public/robots.txt`, `netlify.toml` | Sitemap URL; CSP when a new origin is used |
 | `README.md` | Repo profile: title, About, Experience, Featured projects, Tech stack. It is static, so write fixed figures in a form that doesn't age ("since Oct 2022"), never a live count |
 | GitHub profile | Rebuilt from `/admin → GitHub` (`admin/githubReadme.js`); remind the user to republish |
-| `CLAUDE.md` / `AGENTS.md` | Keep both in step when a pattern changes |
+| `CLAUDE.md` | Update when a pattern changes |
 
 3. **Experience figures are computed** (`utils/getExpYears.js`, the backend's `experience.py`, the `Y-M-D` placeholder). Never hardcode a duration in site code or content; Google shows the figure from its last crawl, so after a content or SEO change remind the user to request indexing in Search Console.
 4. **Run `npm run build`** and report anything left for the user (admin edits, Firebase console, republishing the GitHub README).
