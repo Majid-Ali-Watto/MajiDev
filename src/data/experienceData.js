@@ -7,81 +7,69 @@ export const experienceData = [
     endDate: "Present",
     projects: [
       {
-        name: "Tarekat Marketplace — Full Stack",
-        about:
-          "A scalable, multi-tenant service marketplace connecting organizations with licensed service providers — managing configuration, competitive bidding, structured workflows, payments, and deliverables. Built end-to-end across frontend (Vue.js / Nuxt.js) and backend (Python / FastAPI / gRPC) with a full event-driven, observable infrastructure.",
+        name: "Full Stack Developer",
+        about: "Multi-tenant enterprise platform, built end to end.",
         description: [
           {
             description:
-              "Developed front-end features for a multi-tenant service marketplace using Vue.js, Nuxt.js, TypeScript, and Pinia.",
+              "Developed frontend features with Vue.js, Nuxt.js, TypeScript and Pinia.",
             highlightQuery: ["Vue.js", "Nuxt.js", "TypeScript", "Pinia"],
           },
           {
             description:
-              "Built a shared UI component library with TypeScript to standardize design patterns and speed up feature delivery across squads.",
-            highlightQuery: ["TypeScript", "UI components"],
+              "Built a shared TypeScript component library to standardize design and speed up delivery across squads.",
+            highlightQuery: ["TypeScript", "component library"],
           },
           {
             description:
-              "Implemented server-side rendering (SSR) with Nuxt.js to improve SEO and initial page load performance.",
-            highlightQuery: ["Nuxt.js", "SSR", "performance"],
+              "Implemented server-side rendering with Nuxt.js to improve SEO and first page load.",
+            highlightQuery: ["server-side rendering", "Nuxt.js"],
           },
           {
             description:
-              "Integrated Elasticsearch-powered search across marketplace listings for fast and relevant results.",
-            highlightQuery: ["Elasticsearch", "search"],
+              "Designed REST and gRPC microservices with Python and FastAPI.",
+            highlightQuery: ["REST", "gRPC", "Python", "FastAPI"],
           },
           {
             description:
-              "Designed and developed RESTful and gRPC microservices using Python and FastAPI for inter-service communication.",
-            highlightQuery: ["Python", "FastAPI", "gRPC", "microservices"],
+              "Built event-driven workflows with Kafka for asynchronous processing and notifications.",
+            highlightQuery: ["event-driven", "Kafka"],
           },
           {
             description:
-              "Implemented event-driven architecture with Apache Kafka for asynchronous processing of order, bidding, and notification workflows.",
-            highlightQuery: ["Kafka", "event-driven", "asynchronous"],
+              "Added fast, relevant search with Elasticsearch.",
+            highlightQuery: ["Elasticsearch"],
           },
           {
             description:
-              "Managed relational data with MSSQL and SQLAlchemy ORM, handling schema migrations and query optimization.",
-            highlightQuery: ["MSSQL", "SQLAlchemy", "ORM"],
+              "Managed SQL Server data with SQLAlchemy, including migrations and query optimization, and cached frequently used data in Redis.",
+            highlightQuery: ["SQL Server", "SQLAlchemy", "Redis"],
           },
           {
             description:
-              "Deployed services with Docker and routed traffic through Kong API Gateway with rate-limiting, auth plugins, and load balancing.",
-            highlightQuery: ["Docker", "Kong API Gateway"],
+              "Deployed with Docker behind Kong API Gateway, with GitHub Actions for CI/CD.",
+            highlightQuery: ["Docker", "Kong API Gateway", "GitHub Actions"],
           },
           {
             description:
-              "Set up observability using Prometheus, Grafana, and ELK Stack (Elasticsearch, Logstash, Kibana) for metrics, alerts, and centralized logging.",
+              "Set up monitoring and central logging with Prometheus, Grafana and the ELK Stack.",
             highlightQuery: ["Prometheus", "Grafana", "ELK Stack"],
-          },
-          {
-            description:
-              "Added Redis caching for session management and frequently accessed data to reduce database pressure.",
-            highlightQuery: ["Redis", "caching"],
-          },
-          {
-            description:
-              "Automated CI/CD pipelines with GitHub Actions for Docker image builds, test runs, and deployments.",
-            highlightQuery: ["GitHub Actions", "CI/CD"],
           },
         ],
       },
       {
-        name: "Merath",
-        about:
-          "A comprehensive Islamic inheritance distribution platform for Saudi Arabia enabling heirs to submit requests, track distribution status, and manage legal documentation.",
+        name: "Frontend Developer",
+        about: "Production support and stability for a public-facing platform.",
         description: [
           {
             description:
-              "Resolved production bugs and improved front-end stability in the Support Squad using Vue.js, Pinia, and TypeScript.",
+              "Fixed production bugs and improved frontend stability with Vue.js, Pinia and TypeScript.",
             highlightQuery: ["Vue.js", "Pinia", "TypeScript"],
           },
           {
             description:
-              "Refactored state management using Pinia stores to improve data flow consistency across components.",
-            highlightQuery: ["Pinia", "state management"],
+              "Refactored Pinia stores for more consistent data flow across components.",
+            highlightQuery: ["Pinia"],
           },
         ],
       },

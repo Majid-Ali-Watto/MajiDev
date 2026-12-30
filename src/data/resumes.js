@@ -13,7 +13,7 @@ const databases = ["PostgreSQL", "MySQL", "MSSQL", "MongoDB", "Elasticsearch", "
 const services = ["Micro Services", "JWT Auth", "Kafka", "Docker", "Kong API Gateway"];
 const observability = ["Prometheus", "Grafana", "ELK Stack", "GitHub Actions", "Azure DevOps"];
 
-const backendExperience = ["Tarekat Marketplace — Full Stack"];
+const backendExperience = ["Full Stack Developer"];
 
 export const resumes = [
   {
@@ -36,8 +36,6 @@ export const resumes = [
     skills: [...frontendCore, ...react, ...vue, "Chrome Extensions", ...tooling],
     experience: [],
     projects: [
-      "Tarekat Marketplace",
-      "Merath — Islamic Inheritance Platform",
       "Dockcrate — Docker & CI/CD Generator",
       "Kharchafy — Group Expense, Loans, and Personal Budget Hub",
       "API Mock Manager",
@@ -63,7 +61,7 @@ export const resumes = [
     summary: "Frontend Developer with Y-M-D of experience building multi-tenant platforms with Vue.js, Nuxt.js, TypeScript, and Pinia, including server-side rendering and shared component libraries.",
     skills: [...frontendCore, ...vue, ...tooling],
     experience: [],
-    projects: ["Tarekat Marketplace", "Merath — Islamic Inheritance Platform", "Kharchafy — Group Expense, Loans, and Personal Budget Hub", "API Mock Manager"],
+    projects: ["Kharchafy — Group Expense, Loans, and Personal Budget Hub", "API Mock Manager"],
   },
   {
     title: "Backend",
@@ -74,7 +72,7 @@ export const resumes = [
       "Backend Developer with Y-M-D of experience building Python/FastAPI and Node.js microservices with gRPC and Kafka, backed by MSSQL and Redis, deployed with Docker and Kong API Gateway, and observed with Prometheus, Grafana, and the ELK Stack.",
     skills: [...node, ...python, ...databases, ...services, ...observability, ...tooling],
     experience: backendExperience,
-    projects: ["Tarekat Marketplace", "Dockcrate — Docker & CI/CD Generator", "Docker Control Panel", "Kharchafy — Group Expense, Loans, and Personal Budget Hub", "User Management API"],
+    projects: ["Dockcrate — Docker & CI/CD Generator", "Docker Control Panel", "Kharchafy — Group Expense, Loans, and Personal Budget Hub", "User Management API"],
   },
   {
     title: "Backend — Node.js / Python",
@@ -84,6 +82,6 @@ export const resumes = [
     summary: "Backend Developer with Y-M-D of experience building APIs and microservices with Node.js/Express and Python/FastAPI, using gRPC, Kafka, MSSQL, and Redis.",
     skills: [...node, ...python, ...databases, "Micro Services", "JWT Auth", "Kafka", "Docker", ...tooling],
     experience: backendExperience,
-    projects: ["Tarekat Marketplace", "User Management API", "Kharchafy — Group Expense, Loans, and Personal Budget Hub", "Docker Control Panel"],
+    projects: ["User Management API", "Kharchafy — Group Expense, Loans, and Personal Budget Hub", "Docker Control Panel"],
   },
 ];
