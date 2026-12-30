@@ -122,8 +122,7 @@ li {
 }
 
 p {
-  font-size: clamp(1rem, 1.5vw, 1.8rem);
-  text-align: justify;
+  text-align: justify; /* no font-size: it would override the size of the box a paragraph is in */
 }
 span {
   text-align: left;

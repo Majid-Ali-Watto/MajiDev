@@ -50,7 +50,7 @@ Defined in [.env.example](.env.example). Vite inlines `VITE_` variables at build
 |---|---|
 | `VITE_APP_APIKEY`, `VITE_APP_AUTH_DOMAIN`, `VITE_APP_PROJECT_ID`, `VITE_APP_STORAGE_BUCKET`, `VITE_APP_MESSAGING_SENDER_ID`, `VITE_APP_APP_ID` | Firebase web app config (Firebase console → Project settings → Your apps). Not secret: it ships in the browser bundle. |
 | `VITE_SITE_URL` | Public site address: canonical and social-preview URLs, header logo, GitHub README credit |
-| `VITE_API_URL` | majidev-backend address; enables `/admin → GitHub`. Also update `connect-src` in [netlify.toml](netlify.toml) if it changes. |
+| `VITE_API_URL` | majidev-backend address; enables `/admin → GitHub` and the chat bot. Also update `connect-src` in [netlify.toml](netlify.toml) if it changes. |
 
 ## Scripts
 
@@ -85,12 +85,22 @@ MajiDev/
     │   ├── Experience.jsx, Skills.jsx, Services.jsx, Company.jsx
     │   ├── Projects.jsx, Blogs.jsx, Packages.jsx, Education.jsx
     │   ├── Contact.jsx, ContactPage.jsx
+    │   ├── ChatBot.jsx          # Floating assistant (majidev-backend's POST /chat)
+    │   ├── ChatWelcome.jsx      # Its empty state: actions and suggested questions
+    │   ├── ChatComposer.jsx     # Its input box, errors and notices
+    │   ├── ChatAnswer.jsx, ChatCopy.jsx     # Its answers: display; copy, share, download and rate
+    │   ├── JobMatch.jsx, ContactDraft.jsx   # Its job match score and résumé; its message to Majid
     │   └── PrintResume.jsx, ResumePicker.jsx
     │
     ├── admin/                # /admin content portal (loaded only when opened)
     │   ├── AdminPage.jsx, AdminLogin.jsx, TotpSetup.jsx, CodeInput.jsx
     │   ├── adminSchemas.js   # Editable sections and their fields
     │   ├── adminStore.js     # Firestore reads and batched writes
+    │   ├── botContent.js     # The chat bot's copy of the public content
+    │   ├── Backup.jsx        # Downloads all content and images as one file
+    │   ├── Questions.jsx     # Questions visitors asked the chat bot, and a report on what is missing
+    │   ├── DraftButton.jsx   # Has the AI write a project's description
+    │   ├── backend.js        # Calls majidev-backend as the admin
     │   ├── adminContent.js   # Cross-section choices for admin fields
     │   ├── SectionEditor.jsx, Fields.jsx, resizeImage.js
     │   └── GitHubPublish.jsx, githubReadme.js   # Build and publish the GitHub profile README
@@ -118,6 +128,8 @@ MajiDev/
     │
     ├── utils/                # Pure helpers
     │   ├── getExpYears.js    # Experience durations (mirrored by the backend)
+    │   ├── jobMatch.js       # The score of a job match and the résumé version for it
+    │   ├── chatText.js       # The chat's answers as Markdown, plain text and HTML
     │   ├── parseDate.js, toLocaleDateString.js, printResume.js
     │
     └── config/
@@ -146,13 +158,20 @@ MajiDev/
    printed from the browser.
 5. **GitHub profile:** `/admin → GitHub` builds the profile README and sends it to majidev-backend, which commits it
    and keeps its experience figures current daily.
+6. **Hidden items:** `/admin` keeps the full content in `{section}/private`, which only the admin can read, and publishes
+   `{section}/content` without the hidden items. Download a copy of the full content now and then from `/admin → Backup`.
+7. **Chat bot:** every save in `/admin` also writes `bot/content`, the text of what the public site shows.
+   `components/ChatBot.jsx` posts visitors' questions to majidev-backend, which answers them from a search index of it and saves
+   each question and answer for 30 days; read them in `/admin → Questions`. The suggested questions and their answers come from
+   `/admin → Starter questions` and don't use the AI.
 
 ## Adding or changing content
 
 - **Day to day:** sign in at `/admin` and edit; no code change or deploy needed.
-- **Built-in defaults:** edit the matching file in `src/data/`. Firestore content, once saved, takes priority.
+- **Built-in defaults:** edit the matching file in `src/data/`. Firestore content, once saved, takes priority; for a list section,
+  **Replace the list with the built-in …** in `/admin` loads the new defaults into the editor, and Save publishes them.
 - **A new section:** add its default to `src/data/siteContent.js`, its schema to `src/admin/adminSchemas.js`, its name
-  to `isSection` in `firestore.rules`, then a page entry in `App.jsx` and a link in `nav-links.js`.
+  to `isSection` in `firestore.rules`, and to `BOT_SOURCES` in `src/admin/botContent.js`, then a page entry in `App.jsx` and a link in `nav-links.js`.
 - **A new third-party origin** (API, image host, script): add it to the Content-Security-Policy in `netlify.toml`.
 
 ## Deployment
@@ -167,7 +186,7 @@ Repository settings needed (Settings → Secrets and variables → Actions):
 - **Secrets:** `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`
 
 Firestore rules are not deployed by CI: publish `firestore.rules` from the Firebase console (Firestore → Rules) after
-changing it.
+changing it, and before deploying a site version that needs the change (`/admin` can't load a document the rules don't allow).
 
 ## Two-step sign-in (/admin)
 
@@ -202,8 +221,8 @@ authenticator, anyone with the password could add theirs instead):
 remove the second factor with the Firebase Admin SDK (`getAuth().updateUser(uid, { multiFactor: { enrolledFactors: null } })`),
 then set it up again right away. While no factor is enrolled, the password alone is enough to enroll one.
 
-**Hidden is not private.** Every section is publicly readable over the Firestore REST API, and items hidden with the
-eye toggle are only filtered out in the browser. Don't store anything in `/admin` you wouldn't publish.
+**What the public can read.** Every section's `content` document is publicly readable over the Firestore REST API. Items
+hidden with the eye toggle stay in the admin-only `private` document.
 
 ## Backend (majidev-backend)
 

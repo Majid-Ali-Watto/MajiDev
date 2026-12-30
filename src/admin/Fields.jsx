@@ -32,6 +32,8 @@ import { AdminContent } from "./adminContent";
 import { VISIBLE } from "../data/siteContent";
 import { scaleImage, resizeImage } from "./resizeImage";
 import { saveImage } from "./adminStore";
+import DraftButton from "./DraftButton";
+import { API_URL } from "../config/apiUrl";
 import useImageSrc from "../hooks/useImageSrc";
 import { uploadedImageId } from "../utils/uploadedImage";
 
@@ -251,6 +253,7 @@ function Field({ field, value, onChange, item }) {
         {label}
       </FormLabel>
       {control}
+      {field.draft && API_URL && <DraftButton project={item} onUse={onChange} />}
       {hint && <FormHelperText fontSize="xs">{hint}</FormHelperText>}
     </FormControl>
   );
@@ -295,7 +298,7 @@ Fields.propTypes = {
   onDefaultChange: PropTypes.func,
 };
 
-// `field` = { label, fields, prepend?, itemTitle?, titleKey? }. Used for nested lists and, by SectionEditor, for a whole section.
+// `field` = { label, fields, max?, prepend?, itemTitle?, titleKey? }. Used for nested lists and, by SectionEditor, for a whole section.
 // Every item has an eye toggle: a hidden item stays saved but the site leaves it out (see VISIBLE in data/siteContent).
 export function ListField({ field, value, onChange, nested }) {
   const [open, setOpen] = useState([]);
@@ -339,10 +342,10 @@ export function ListField({ field, value, onChange, nested }) {
             {field.label}
           </Text>
           <Badge borderRadius="full" px={2} colorScheme="teal" variant="subtle">
-            {value.length}
+            {field.max ? `${value.length} of ${field.max}` : value.length}
           </Badge>
         </HStack>
-        <Button size="sm" leftIcon={<FaPlus />} colorScheme="teal" variant={nested ? "outline" : "solid"} onClick={add}>
+        <Button size="sm" leftIcon={<FaPlus />} colorScheme="teal" variant={nested ? "outline" : "solid"} onClick={add} isDisabled={value.length >= field.max}>
           Add
         </Button>
       </HStack>

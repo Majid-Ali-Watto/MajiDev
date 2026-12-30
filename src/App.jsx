@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { Stack, IconButton } from "@chakra-ui/react";
 import { FaArrowUp } from "react-icons/fa";
 import { Routes, Route, Navigate, matchPath, useLocation } from "react-router-dom";
@@ -10,6 +10,8 @@ import PageNav from "./components/PageNav";
 import RouteProgressBar from "./ui/RouteProgressBar";
 import usePageMotion from "./hooks/usePageMotion";
 import ResumePicker from "./components/ResumePicker";
+import { API_URL } from "./config/apiUrl";
+import lazyWithReload from "./utils/lazyWithReload";
 import { ResumePickerContext } from "./hooks/useResumePicker";
 import {
   HeaderSkeleton,
@@ -23,20 +25,21 @@ import {
 } from "./skeletons";
 
 // Lazy-loaded components
-// const About = lazy(() => import("./components/About"));
-const Contact = lazy(() => import("./components/Contact"));
-const ContactPage = lazy(() => import("./components/ContactPage"));
-const Header = lazy(() => import("./components/Header"));
-const MyIntro = lazy(() => import("./components/Intro"));
-const Projects = lazy(() => import("./components/Projects"));
-const Services = lazy(() => import("./components/Services"));
-const Company = lazy(() => import("./components/Company"));
-const Packages = lazy(() => import("./components/Packages"));
-const Blogs = lazy(() => import("./components/Blogs"));
-const Education = lazy(() => import("./components/Education"));
-const Footer = lazy(() => import("./components/Footer"));
-const Skills = lazy(() => import("./components/Skills"));
-const Experience = lazy(() => import("./components/Experience"));
+// const About = lazyWithReload(() => import("./components/About"));
+const Contact = lazyWithReload(() => import("./components/Contact"));
+const ContactPage = lazyWithReload(() => import("./components/ContactPage"));
+const Header = lazyWithReload(() => import("./components/Header"));
+const MyIntro = lazyWithReload(() => import("./components/Intro"));
+const Projects = lazyWithReload(() => import("./components/Projects"));
+const Services = lazyWithReload(() => import("./components/Services"));
+const Company = lazyWithReload(() => import("./components/Company"));
+const Packages = lazyWithReload(() => import("./components/Packages"));
+const Blogs = lazyWithReload(() => import("./components/Blogs"));
+const Education = lazyWithReload(() => import("./components/Education"));
+const Footer = lazyWithReload(() => import("./components/Footer"));
+const Skills = lazyWithReload(() => import("./components/Skills"));
+const Experience = lazyWithReload(() => import("./components/Experience"));
+const ChatBot = lazyWithReload(() => import("./components/ChatBot"));
 
 // Content fades in where its skeleton was (or with the page, when it was already loaded)
 function Reveal({ children }) {
@@ -163,6 +166,12 @@ function App() {
           shadow="lg"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         />
+      )}
+
+      {API_URL && (
+        <Suspense fallback={null}>
+          <ChatBot />
+        </Suspense>
       )}
 
       <ResumePicker isOpen={resumePickerOpen} onClose={() => setResumePickerOpen(false)} />

@@ -10,6 +10,7 @@ import { settings } from "./settings";
 import { contactLinks } from "./contact-links";
 import { resumes } from "./resumes";
 import { github } from "./github";
+import { starters } from "./starters";
 import { uploadedImageId } from "../utils/uploadedImage";
 
 // Built-in defaults. A Firestore `{key}/content` document overrides its section (edited from /admin).
@@ -27,6 +28,7 @@ export const siteContent = {
   contacts: contactLinks,
   settings,
   resumes,
+  starters,
   github,
 };
 
@@ -114,9 +116,9 @@ export function sectionContent(key, stored) {
 export const forSite = (key, stored) => publicView(sectionContent(key, stored));
 
 // The `stats` section is derived, not edited: the home page's figures, so it fetches this small document instead of the
-// whole sections they come from. /admin rewrites it with every save of a source section (admin/adminStore.js).
+// whole sections they come from. /admin writes it with the other public documents (admin/adminStore.js).
 // Each visible job keeps its dates (not a fixed "3Y 11M") so the total stays current; `experience.length` = companies.
-export const STATS_SOURCES = ["experience", "projects", "packages"];
+const STATS_SOURCES = ["experience", "projects", "packages"];
 
 // `view` = the source sections as the site shows them (forSite)
 export function statsFor({ experience, projects, packages }) {

@@ -19,14 +19,14 @@ function ContactPage() {
       <Grid templateColumns={{ base: "1fr", lg: "2fr 3fr" }} gap={{ base: 8, lg: 12 }} alignItems="start" mt={[2, 4]}>
         <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
           <VStack align="start" spacing={5}>
-            <Heading as="h2" size={["xl", "2xl"]} lineHeight="1.2" bgGradient="linear(to-r, teal.400, purple.500)" bgClip="text">
+            <Heading as="h2" size={["lg", "xl"]} lineHeight="1.2" bgGradient="linear(to-r, teal.400, purple.500)" bgClip="text">
               Let&apos;s build something together
             </Heading>
-            <Text fontSize={["md", "lg"]} opacity={0.8} lineHeight="1.7">
+            <Text fontSize="md" opacity={0.8} lineHeight="1.7">
               Have a project in mind, a role to fill, or just a question? Reach out on whichever channel suits you best.
             </Text>
             {email && (
-              <Button {...email.linkProps} size="lg" colorScheme="teal" borderRadius="full" leftIcon={<FaEnvelope />}>
+              <Button {...email.linkProps} size="md" colorScheme="teal" borderRadius="full" leftIcon={<FaEnvelope />}>
                 Email me
               </Button>
             )}

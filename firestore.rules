@@ -13,15 +13,26 @@ service cloud.firestore {
         && request.auth.token.firebase.sign_in_second_factor == "totp";
     }
 
-    // Site content: one collection per section, each holding a single `content` document (src/hooks/useContent.js).
-    // `stats` is derived from experience/projects/packages; /admin writes it alongside them.
+    // Site content: one collection per section. `content` is what the public may see (src/hooks/useContent.js); `private` is
+    // the full section with its hidden items, for /admin only (src/admin/adminStore.js writes both).
+    // `stats` (home page figures) and `bot` (what the chat bot knows) are derived and have only `content`.
     function isSection(section) {
-      return section in ["about", "settings", "contacts", "experience", "education", "skills", "projects", "services", "blogs", "packages", "company", "resumes", "github", "stats"];
+      return section in ["about", "settings", "contacts", "experience", "education", "skills", "projects", "services", "blogs", "packages", "company", "resumes", "starters", "github", "stats", "bot"];
     }
 
     match /{section}/content {
       allow read: if isSection(section);
       allow write: if isAdmin() && isSection(section);
+    }
+
+    match /{section}/private {
+      allow read, write: if isAdmin() && isSection(section);
+    }
+
+    // Questions visitors asked the chat bot. majidev-backend saves them with its service account, which these rules don't
+    // apply to; nobody else can write one, and only the admin can read them.
+    match /questions/{id} {
+      allow read, delete: if isAdmin();
     }
 
     // Images uploaded in /admin, one document each ({ data: a data URL }); a content field refers to one as "upload:{id}"

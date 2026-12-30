@@ -1,10 +1,11 @@
 /** @format */
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import PropTypes from "prop-types";
 import { Element } from "react-scroll";
 import StatsSkeleton from "../skeletons/StatsSkeleton";
+import lazyWithReload from "../utils/lazyWithReload";
 
-const Stats = lazy(() => import("./Stats"));
+const Stats = lazyWithReload(() => import("./Stats"));
 import {
   Box,
   Heading,

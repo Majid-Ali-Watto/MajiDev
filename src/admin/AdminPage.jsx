@@ -28,7 +28,7 @@ import {
   useBreakpointValue,
   useColorModeValue,
 } from "@chakra-ui/react";
-import { FaExternalLinkAlt, FaSignOutAlt, FaUserShield } from "react-icons/fa";
+import { FaCommentDots, FaDownload, FaExternalLinkAlt, FaSignOutAlt, FaUserShield } from "react-icons/fa";
 import { auth } from "../config/firebaseApp";
 import { sectionContent, siteContent, withDefaults, publicView } from "../data/siteContent";
 import AdminLogin from "./AdminLogin";
@@ -37,6 +37,8 @@ import SectionEditor from "./SectionEditor";
 import { sections } from "./adminSchemas";
 import { AdminContent } from "./adminContent";
 import GitHubPublish from "./GitHubPublish";
+import Backup from "./Backup";
+import Questions from "./Questions";
 import { loadAdminData, saveSection } from "./adminStore";
 
 function LoadingSkeleton() {
@@ -168,6 +170,19 @@ function Dashboard({ user }) {
   const selectedBg = useColorModeValue("teal.50", "whiteAlpha.200");
   const selectedColor = useColorModeValue("teal.700", "teal.200");
   const hoverBg = useColorModeValue("blackAlpha.50", "whiteAlpha.100");
+  const tabStyle = {
+    justifyContent: "flex-start",
+    gap: 3,
+    px: 3,
+    py: 2.5,
+    borderRadius: "xl",
+    fontWeight: "500",
+    whiteSpace: "nowrap",
+    transition: "background 0.15s ease",
+    _hover: { bg: hoverBg },
+    _selected: { bg: selectedBg, color: selectedColor, fontWeight: "700" },
+    _focusVisible: { boxShadow: "outline" },
+  };
 
   useEffect(() => {
     loadAdminData().then(setData, (err) => setError(err.message));
@@ -230,24 +245,19 @@ function Dashboard({ user }) {
             borderRadius="2xl"
           >
             {sections.map((section) => (
-              <Tab
-                key={section.key}
-                justifyContent="flex-start"
-                gap={3}
-                px={3}
-                py={2.5}
-                borderRadius="xl"
-                fontWeight="500"
-                whiteSpace="nowrap"
-                transition="background 0.15s ease"
-                _hover={{ bg: hoverBg }}
-                _selected={{ bg: selectedBg, color: selectedColor, fontWeight: "700" }}
-                _focusVisible={{ boxShadow: "outline" }}
-              >
+              <Tab key={section.key} {...tabStyle}>
                 <Icon as={section.icon} />
                 {section.label}
               </Tab>
             ))}
+            <Tab {...tabStyle}>
+              <Icon as={FaCommentDots} />
+              Questions
+            </Tab>
+            <Tab {...tabStyle}>
+              <Icon as={FaDownload} />
+              Backup
+            </Tab>
           </TabList>
           <TabPanels flex="1" minW={0}>
             {sections.map((section) => (
@@ -263,6 +273,12 @@ function Dashboard({ user }) {
                 {section.key === "github" && <GitHubPublish content={siteView} />}
               </TabPanel>
             ))}
+            <TabPanel p={{ base: 4, md: 8 }} bg="chakra-body-bg" borderWidth="1px" borderRadius="2xl">
+              <Questions />
+            </TabPanel>
+            <TabPanel p={{ base: 4, md: 8 }} bg="chakra-body-bg" borderWidth="1px" borderRadius="2xl">
+              <Backup stored={data.stored} />
+            </TabPanel>
           </TabPanels>
         </Tabs>
         </AdminContent.Provider>

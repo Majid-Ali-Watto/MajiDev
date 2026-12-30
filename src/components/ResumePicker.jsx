@@ -22,10 +22,10 @@ import printResume, { RESUME_SECTIONS } from "../utils/printResume";
 
 // Shown while the Résumés section loads
 const OptionsSkeleton = (
-  <Stack spacing={3}>
+  <Stack spacing={2}>
     {[1, 2, 3].map((i) => (
-      <Flex key={i} align="center" gap={4} p={4} borderWidth="1px" borderRadius="xl">
-        <Skeleton boxSize={10} borderRadius="lg" flexShrink={0} />
+      <Flex key={i} align="center" gap={3} p={3} borderWidth="1px" borderRadius="xl">
+        <Skeleton boxSize={8} borderRadius="lg" flexShrink={0} />
         <Box flex={1}>
           <Skeleton height="1rem" width="55%" mb={2} />
           <Skeleton height="0.75rem" width="35%" />
@@ -64,7 +64,7 @@ function ResumeOptions({ onDone }) {
   };
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={2}>
       {list.map((resume, index) => {
         const isFile = resume.print === false;
         const actionProps = isFile
@@ -77,8 +77,8 @@ function ResumeOptions({ onDone }) {
             role="group"
             w="100%"
             align="center"
-            gap={4}
-            p={4}
+            gap={3}
+            p={3}
             textAlign="left"
             borderWidth="1px"
             borderRadius="xl"
@@ -88,12 +88,12 @@ function ResumeOptions({ onDone }) {
             _focusVisible={{ outline: "2px solid", outlineColor: "teal.400", outlineOffset: "2px" }}
             _disabled={{ opacity: 0.6, cursor: "wait", transform: "none" }}
           >
-            <Flex flexShrink={0} boxSize={10} align="center" justify="center" borderRadius="lg" bg={iconBg} color="teal.400">
+            <Flex flexShrink={0} boxSize={8} align="center" justify="center" borderRadius="lg" bg={iconBg} color="teal.400">
               <Icon as={isFile ? FaFileDownload : FaPrint} />
             </Flex>
             <Box flex={1} minW={0}>
-              <Text fontWeight="600">{resume.title}</Text>
-              <Text fontSize="sm" opacity={0.65}>
+              <Text fontSize="sm" fontWeight="600" textAlign="left">{resume.title}</Text>
+              <Text fontSize="xs" textAlign="left" opacity={0.65}>
                 {isFile ? "Download file" : "Print or save as PDF"}
               </Text>
             </Box>
@@ -117,10 +117,10 @@ function ResumePicker({ isOpen, onClose }) {
     <Modal isOpen={isOpen} onClose={onClose} isCentered size="lg" scrollBehavior="inside">
       <ModalOverlay backdropFilter="blur(4px)" />
       <ModalContent mx={4} borderRadius="2xl">
-        <ModalHeader pb={1}>Download résumé</ModalHeader>
+        <ModalHeader pb={1} fontSize="lg">Download résumé</ModalHeader>
         <ModalCloseButton />
         <ModalBody pb={6}>
-          <Text fontSize="sm" opacity={0.7} mb={4}>
+          <Text fontSize="sm" textAlign="left" opacity={0.7} mb={4}>
             Pick the version that fits the role.
           </Text>
           <Suspense fallback={OptionsSkeleton}>

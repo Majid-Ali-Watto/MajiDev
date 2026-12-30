@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import { Alert, AlertDescription, AlertIcon, Badge, Box, Button, Checkbox, Flex, Heading, HStack, Icon, Stack, Text, useToast } from "@chakra-ui/react";
-import { FaCheckCircle, FaSave, FaUndo } from "react-icons/fa";
+import { FaCheckCircle, FaCopy, FaSave, FaUndo } from "react-icons/fa";
 import { Fields, ListField } from "./Fields";
 import { findError } from "./adminSchemas";
 import { siteContent } from "../data/siteContent";
@@ -21,6 +21,12 @@ export default function SectionEditor({ section, saved, isBuiltIn, useBuiltIn: s
   const toggleDefault = (field, checked) => {
     setDefaults(checked ? [...defaults, field.name] : defaults.filter((name) => name !== field.name));
     if (checked) setValue({ ...value, [field.name]: siteContent[section.key][field.name] });
+  };
+
+  // Replaces the list in the editor only; Save publishes it, Discard brings the saved one back
+  const loadBuiltIn = () => {
+    setValue(siteContent[section.key]);
+    setUseBuiltIn(false);
   };
 
   const save = async () => {
@@ -78,6 +84,11 @@ export default function SectionEditor({ section, saved, isBuiltIn, useBuiltIn: s
             <Text mt={1} ml={6} fontSize="xs" opacity={0.7} textAlign="left">
               The site shows the built-in {section.label.toLowerCase()} and ignores the list below. What you saved is kept and comes back when you untick this.
             </Text>
+            {!same(value, siteContent[section.key]) && (
+              <Button mt={3} ml={6} size="xs" variant="outline" leftIcon={<FaCopy />} onClick={loadBuiltIn}>
+                Replace the list with the built-in {section.label.toLowerCase()}
+              </Button>
+            )}
           </Box>
           {/* A native disabled fieldset disables every input and button inside it */}
           <Box as="fieldset" disabled={useBuiltIn} minW={0} opacity={useBuiltIn ? 0.5 : 1} pointerEvents={useBuiltIn ? "none" : "auto"}>

@@ -2,31 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { Alert, AlertDescription, AlertIcon, Avatar, Badge, Box, Button, ButtonGroup, Code, Divider, Flex, HStack, Heading, Icon, Link, Skeleton, Stack, Text, useColorMode } from "@chakra-ui/react";
 import { FaBuilding, FaGithub, FaLink, FaMapMarkerAlt } from "react-icons/fa";
-import { auth } from "../config/firebaseApp";
+import { callBackend } from "./backend";
 import { buildProfile, buildReadme } from "./githubReadme";
 import { siteUrl } from "../data/generic-data";
-
-// The majidev-backend service (its own repository, deployed on Vercel), e.g. https://majidev-backend.vercel.app
-const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
-
-// FastAPI errors: `detail` is a message, or a list of validation errors
-function errorMessage(body, status) {
-  if (typeof body?.detail === "string") return body.detail;
-  if (Array.isArray(body?.detail)) return body.detail.map((error) => `${error.loc?.at(-1)}: ${error.msg}`).join("; ");
-  return `Request failed (${status})`;
-}
-
-async function publish(payload) {
-  const token = await auth.currentUser.getIdToken();
-  const response = await fetch(`${API_URL}/github/publish`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify(payload),
-  });
-  const body = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(errorMessage(body, response.status));
-  return body;
-}
+import { API_URL } from "../config/apiUrl";
 
 const RESULT_LABELS = { readme: "Profile README", profile: "Profile details" };
 
@@ -162,7 +141,7 @@ export default function GitHubPublish({ content }) {
     setError("");
     setResult(null);
     try {
-      setResult(await publish({ ...(github.updateReadme && { readme }), ...(github.updateProfile && { profile }) }));
+      setResult(await callBackend("/github/publish", { ...(github.updateReadme && { readme }), ...(github.updateProfile && { profile }) }));
     } catch (err) {
       setError(err.message === "Failed to fetch" ? `Could not reach the backend at ${API_URL}` : err.message);
     } finally {

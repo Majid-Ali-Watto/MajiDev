@@ -1,4 +1,4 @@
-import { FaAddressBook, FaBriefcase, FaConciergeBell, FaFileAlt, FaGithub, FaGraduationCap, FaNpm, FaPalette, FaPenNib, FaProjectDiagram, FaRocket, FaTools, FaUser } from "react-icons/fa";
+import { FaAddressBook, FaBriefcase, FaConciergeBell, FaFileAlt, FaGithub, FaGraduationCap, FaNpm, FaPalette, FaPenNib, FaProjectDiagram, FaQuestionCircle, FaRocket, FaTools, FaUser } from "react-icons/fa";
 import { contactIcons } from "../data/contactIcons";
 import { isHidden } from "../data/siteContent";
 import { skillIcons } from "../data/skillIcons";
@@ -27,7 +27,7 @@ const cardFields = {
     text("link", "Live preview URL"),
     text("gLink", "GitHub URL"),
     cardImage(projectImageHint),
-    area("description", "Description", { required: true }),
+    area("description", "Description", { required: true, draft: true }), // offers to have the AI write it
     tags("stack", "Tech stack"),
     { type: "boolean", name: "includeInResume", label: "Include in printed resume" },
   ],
@@ -222,6 +222,23 @@ export const sections = [
         (content) => content.projects.map((project) => ({ value: project.title, label: project.title, hidden: isHidden(project) })),
         'None ticked: the projects marked "Include in printed resume".'
       ),
+    ],
+  },
+  {
+    key: "starters",
+    icon: FaQuestionCircle,
+    description: "Questions visitors can tap when they open the chat, with the answers they get. Up to 8; the AI isn't used for these.",
+    label: "Starter questions",
+    kind: "list",
+    max: 8,
+    fields: [
+      text("question", "Question", { required: true, pattern: /^.{1,100}$/, hint: "Up to 100 characters." }),
+      area("answer", "Answer", {
+        required: true,
+        rows: 10,
+        pattern: /^[\s\S]{1,2000}$/,
+        hint: 'Up to 2,000 characters. **bold**, [label](https://…) or [label](/projects) links, and "Y-M-D" for the total experience. It doesn\'t change when you edit other sections.',
+      }),
     ],
   },
   {
