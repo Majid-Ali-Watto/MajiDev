@@ -1,113 +1,89 @@
-import { HStack, Tag, Button, Collapse, Card, CardBody, CardFooter, Heading, Stack, Grid } from "@chakra-ui/react";
+import { HStack, Tag, Button, Card, CardBody, CardFooter, Heading, Stack } from "@chakra-ui/react";
 import PropTypes from "prop-types";
-import { useState } from "react";
 import { Element } from "react-scroll";
-import { motion } from "framer-motion";
+import { Link as RouterLink } from "react-router-dom";
 
 import SectionHeader from "./SectionHeader";
+import CardGrid from "./CardGrid";
 import CardImage from "./CardImage";
-import { fadeInUp } from "../data/fadeInUpTransitionConfig";
+import CardText from "./CardText";
 import { previewSrc } from "../data/siteContent";
+import { projectPath } from "../utils/projectPath";
 
-function CardsList({ id, heading, list, buttons, showAll, preview }) {
-	const [show, setShow] = useState(Array(list.length).fill(false));
-	const [pageCount, setPageCount] = useState(3);
-	const visibleCount = showAll ? list.length : pageCount;
-	const maxPerLoad = 3;
+function CardsList({ id, heading, headingAs, list, buttons, preview, children }) {
 	const showFooter = buttons?.length > 0;
-
-	const handleToggle = (e, index) => {
-		e.stopPropagation();
-		const updatedShowMore = [...show];
-		updatedShowMore[index] = !updatedShowMore[index];
-		setShow(updatedShowMore);
-	};
-
-	const handleLoadMore = () => {
-		setPageCount((prev) => prev + maxPerLoad);
-	};
-
-	const handleLoadLess = () => {
-		setPageCount((prev) => (prev > maxPerLoad ? prev - maxPerLoad : prev));
-	};
 
 	return (
 		<Element id={id} className="projects">
-			<SectionHeader heading={heading} />
-			<Grid templateColumns={{ base: "repeat(1, 1fr)", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={[3, 4, 6]} mt={[3, 6]}>
-				{list.slice(0, visibleCount).map((record, index) => {
+			<SectionHeader as={headingAs} heading={heading} />
+			{children}
+			<CardGrid>
+				{list.map((record) => {
+					const page = projectPath(record);
 					const image = record.imgURL || (preview ? previewSrc(record.link) : "");
 					return (
-						<motion.div key={index} initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}>
-							<Card
-								height="100%"
-								variant="outline"
-								bg="chakra-body-bg"
-								borderRadius="xl"
-								overflow="hidden"
-								role="group"
-								transition="transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease"
-								_hover={{ transform: "translateY(-4px)", boxShadow: "xl", borderColor: "teal.400" }}
-							>
-								{image && <CardImage src={image} alt={record.title} />}
-							<CardBody>
-									<Stack spacing={[2, 3]}>
-										<Heading as="h4" size="md">
-											{record.title}
-										</Heading>
-										{record?.stack?.length > 0 && (
-											<HStack wrap="wrap" spacing={0} gap={1.5}>
-												{record.stack.map((item) => (
-													<Tag key={item} colorScheme="teal" size="sm" borderRadius="full">
-														{item}
-													</Tag>
-												))}
-											</HStack>
-										)}
-										<Collapse animateOpacity transition={{ enter: { duration: 0.5 } }} startingHeight={20} in={show[index]}>
-											{record.description}
-										</Collapse>
-										<Button variant="link" colorScheme="teal" fontSize="sm" alignSelf="flex-start" onClick={(event) => handleToggle(event, index)}>
-											Show {show[index] ? "Less" : "More"}
-										</Button>
-									</Stack>
-								</CardBody>
-								{showFooter && (
-									<CardFooter pt={0}>
-										<HStack spacing="3">
-											{buttons.map((button, idx) => {
-												const href = idx === 0 ? record.link : record.gLink;
-												if (!href) return null;
-												return (
-													<Button
-														key={idx}
-														as="a"
-														href={href}
-														target="_blank"
-														rel="noopener noreferrer"
-														size="sm"
-														colorScheme="teal"
-														variant={idx === 0 ? "solid" : "outline"}
-													>
-														{button}
-													</Button>
-												);
-											})}
+						<Card
+							key={record.title}
+							height="100%"
+							variant="filled"
+							bg="card"
+							borderRadius="xl"
+							overflow="hidden"
+							role="group"
+							transition="transform 0.3s ease, box-shadow 0.3s ease"
+							_hover={{ transform: "translateY(-4px)", boxShadow: "xl" }}
+						>
+							{image && <CardImage src={image} alt={record.title} />}
+							<CardBody display="flex" flexDirection="column">
+								<Stack spacing={[2, 3]} flex={1}>
+									<Heading as={headingAs === "h2" ? "h3" : "h2"} size="md">
+										{record.title}
+									</Heading>
+									{record?.stack?.length > 0 && (
+										<HStack wrap="wrap" spacing={0} gap={1.5}>
+											{record.stack.map((item) => (
+												<Tag key={item} size="sm" borderRadius="full">
+													{item}
+												</Tag>
+											))}
 										</HStack>
-									</CardFooter>
-								)}
-							</Card>
-						</motion.div>
+									)}
+									<CardText>{record.description}</CardText>
+								</Stack>
+							</CardBody>
+							{showFooter && (
+								<CardFooter pt={0}>
+									<HStack spacing={0} gap={2} wrap="wrap">
+										{page && (
+											<Button as={RouterLink} to={page} size="sm" colorScheme="teal" aria-label={`Details of ${record.title}`}>
+												Details
+											</Button>
+										)}
+										{buttons.map((button, idx) => {
+											const href = idx === 0 ? record.link : record.gLink;
+											if (!href) return null;
+											return (
+												<Button
+													key={idx}
+													as="a"
+													href={href}
+													target="_blank"
+													rel="noopener noreferrer"
+													size="sm"
+													colorScheme="teal"
+													variant={idx === 0 && !page ? "solid" : "soft"}
+												>
+													{button}
+												</Button>
+											);
+										})}
+									</HStack>
+								</CardFooter>
+							)}
+						</Card>
 					);
 				})}
-			</Grid>
-
-			{!showAll && (
-				<HStack spacing={4} mt={[3, 6]} justify="center">
-					{visibleCount < list.length && <Button onClick={handleLoadMore}>Load More</Button>}
-					{visibleCount > maxPerLoad && <Button onClick={handleLoadLess}>Load Less</Button>}
-				</HStack>
-			)}
+			</CardGrid>
 		</Element>
 	);
 }
@@ -115,10 +91,12 @@ function CardsList({ id, heading, list, buttons, showAll, preview }) {
 CardsList.propTypes = {
 	id: PropTypes.string.isRequired,
 	heading: PropTypes.string.isRequired,
+	headingAs: PropTypes.string,
 	list: PropTypes.arrayOf(
 		PropTypes.shape({
 			imgURL: PropTypes.string,
 			title: PropTypes.string,
+			problem: PropTypes.string,
 			description: PropTypes.string,
 			link: PropTypes.string,
 			gLink: PropTypes.string,
@@ -126,8 +104,8 @@ CardsList.propTypes = {
 		})
 	).isRequired,
 	buttons: PropTypes.arrayOf(PropTypes.string),
-	showAll: PropTypes.bool,
-	preview: PropTypes.bool
+	preview: PropTypes.bool,
+	children: PropTypes.node
 };
 
 export default CardsList;

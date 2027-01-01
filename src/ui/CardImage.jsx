@@ -3,16 +3,17 @@ import { FaExpand } from "react-icons/fa";
 import PropTypes from "prop-types";
 import useImageSrc from "../hooks/useImageSrc";
 
-// The picture across the top of a card. `src` is a /public path, a URL or an uploaded image ("upload:{id}").
-function CardImage({ src, alt }) {
+// The picture across the top of a card, in a fixed shape, so a wide card doesn't crop more of it than a narrow one. `src` is a /public path, a URL or an uploaded image ("upload:{id}").
+function CardImage({ src, alt, title, aspectRatio = "16 / 9" }) {
 	const address = useImageSrc(src);
-	if (address === undefined) return <Skeleton height="13rem" />;
+	if (address === undefined) return <Skeleton aspectRatio={aspectRatio} />;
 	if (!address) return null; // an uploaded image that couldn't be loaded: the card goes without
 	return (
-		<Box position="relative" overflow="hidden" height="13rem">
+		<Box position="relative" overflow="hidden" aspectRatio={aspectRatio}>
 			<Image
 				src={address}
 				alt={alt}
+				title={title}
 				loading="lazy"
 				decoding="async"
 				referrerPolicy="no-referrer"
@@ -22,7 +23,7 @@ function CardImage({ src, alt }) {
 				transition="transform 0.5s ease"
 				_groupHover={{ transform: "scale(1.06)" }}
 			/>
-			<Box aria-hidden position="absolute" inset={0} bgGradient="linear(to-t, blackAlpha.500, transparent 50%)" pointerEvents="none" />
+			<Box aria-hidden position="absolute" inset={0} bg="blackAlpha.50" pointerEvents="none" />
 			<IconButton
 				aria-label="View full image"
 				icon={<FaExpand />}
@@ -44,6 +45,6 @@ function CardImage({ src, alt }) {
 	);
 }
 
-CardImage.propTypes = { src: PropTypes.string.isRequired, alt: PropTypes.string };
+CardImage.propTypes = { src: PropTypes.string.isRequired, alt: PropTypes.string, title: PropTypes.string, aspectRatio: PropTypes.string };
 
 export default CardImage;

@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { firebaseConfig } from "../config/firebaseConfig";
+import { publishedContent } from "../config/publishedContent";
 import { forSite, siteContent } from "../data/siteContent";
+import { decodeFields } from "../utils/firestoreFields";
 
 // Each section is its own collection holding one document, {key}/content = { value, builtIn }, edited from /admin.
 // The site fetches a section the first time something renders it (or App prefetches it for the page being opened).
@@ -8,7 +10,7 @@ export const SECTION_DOC = "content";
 
 // Keys that read only some fields of a section's document (a Firestore field mask), each fetched and cached on its own.
 // The about section holds the profile photo as a data URL of up to ~700 kB: `photo` is that field alone, and `about` is
-// everything else, so the intro text and the résumé never wait for, download, or re-cache the photo.
+// everything else, so the intro text and the resume never wait for, download, or re-cache the photo.
 const PHOTO_FIELD = "imageBase64";
 const PARTS = {
   about: { section: "about", fields: Object.keys(siteContent.about).filter((name) => name !== PHOTO_FIELD) },
@@ -17,16 +19,6 @@ const PARTS = {
 const sectionOf = (key) => PARTS[key]?.section ?? key;
 
 export const DOCUMENTS = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
-
-// Firestore REST tags every value with its type: { stringValue: "…" }, { mapValue: { fields } }, { arrayValue: { values } }, …
-function decode(value) {
-  if ("mapValue" in value) return decodeFields(value.mapValue.fields);
-  if ("arrayValue" in value) return (value.arrayValue.values ?? []).map(decode);
-  if ("integerValue" in value) return Number(value.integerValue);
-  if ("nullValue" in value) return null;
-  return Object.values(value)[0]; // stringValue, booleanValue, doubleValue, timestampValue
-}
-const decodeFields = (fields = {}) => Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, decode(value)]));
 
 // A plain GET with no custom headers is a CORS "simple" request: one round trip. The Firestore SDKs add headers that make the
 // browser send a preflight first, doubling the wait, and add 100+ kB to the bundle. Resolves to undefined if there's no document.
@@ -76,7 +68,7 @@ function writeCache(key, stored) {
   }
 }
 
-// Not fetched yet and nothing cached: useContent suspends, so the section's skeleton shows
+// Not fetched yet, nothing cached and not in the page: useContent suspends, so the section's skeleton shows
 const PENDING = Symbol("pending");
 const content = {};
 const loads = {};
@@ -85,8 +77,8 @@ const subscribers = {};
 
 function snapshot(key) {
   if (!(key in content)) {
-    const cached = readCache(key);
-    content[key] = cached ? forSite(sectionOf(key), cached.stored) : PENDING;
+    const known = readCache(key) ?? (publishedContent[key] && { stored: publishedContent[key] });
+    content[key] = known ? forSite(sectionOf(key), known.stored) : PENDING;
   }
   return content[key];
 }
@@ -123,6 +115,11 @@ export default function useContent(key) {
   if (value === PENDING) throw load(key);
   return value;
 }
+
+// After /admin saves a section: the next read of it in this tab (a resume preview) fetches it again
+export const forgetContent = (key) => {
+  delete loads[key];
+};
 
 // Starts fetching these sections (all at once) and resolves to their values, in order, once every one is available.
 export function loadContent(keys) {

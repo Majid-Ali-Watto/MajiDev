@@ -12,7 +12,7 @@ export default function HireMe() {
         href={hireMeLink}
         target="_blank"
         rel="noreferrer"
-        colorScheme="green"
+        colorScheme="teal"
         size="md"
         leftIcon={<FaExternalLinkAlt />}
         _hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
@@ -21,8 +21,7 @@ export default function HireMe() {
         Hire Me
       </Button>
       <Button
-        variant="outline"
-        colorScheme="green"
+        variant="soft"
         size="md"
         leftIcon={<TbFileCv />}
         onClick={printResume}

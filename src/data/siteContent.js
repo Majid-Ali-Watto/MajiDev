@@ -10,12 +10,19 @@ import { settings } from "./settings";
 import { contactLinks } from "./contact-links";
 import { resumes } from "./resumes";
 import { github } from "./github";
+import { starters } from "./starters";
 import { uploadedImageId } from "../utils/uploadedImage";
 
 // Built-in defaults. A Firestore `{key}/content` document overrides its section (edited from /admin).
 export const siteContent = {
-  // Developer photo and intro paragraph. Empty: Intro and the printed résumé use the built-in photo and text.
-  about: { imageBase64: "", paragraph: "" },
+  // Developer photo (empty: the built-in one) and intro paragraph, where "Y-M-D" becomes the total experience.
+  // `recommendations`: quotes from people he worked with ({ quote, name, role, link }), real ones only.
+  about: {
+    imageBase64: "",
+    paragraph:
+      "I'm a full stack software engineer with Y-M-D of experience, building web platforms with Vue, Nuxt, React, Python and FastAPI. I also make AI developer tools: ShadowDev turns Jira tickets into tested pull requests, and SQLiteMCP Studio and mssql-mcp give AI assistants controlled access to databases.",
+    recommendations: [],
+  },
   experience: experienceData,
   education: educationData,
   skills: skillsData,
@@ -27,16 +34,20 @@ export const siteContent = {
   contacts: contactLinks,
   settings,
   resumes,
+  starters,
   github,
 };
 
 // Merges stored content over the defaults. Single-record sections (settings, company) merge field by field,
-// so a record saved before a field existed still gets that field's default instead of `undefined`.
+// so a record saved before a field existed still gets that field's default instead of `undefined`. For the same reason an
+// item of a stored list gets the fields it was never saved with from the built-in item of the same title.
 export function withDefaults(stored = {}) {
   const merged = { ...siteContent, ...stored };
   for (const [key, value] of Object.entries(siteContent)) {
     if (!Array.isArray(value)) merged[key] = { ...value, ...stored[key] };
+    else if (stored[key]) merged[key] = stored[key].map((item) => ({ ...value.find(({ title }) => title && title === item.title), ...item }));
   }
+  merged.about.paragraph ||= siteContent.about.paragraph; // saved empty: the built-in one
   return merged;
 }
 
@@ -47,7 +58,7 @@ export const isHidden = (...items) => items.some((item) => item?.[VISIBLE] === f
 
 // Content fields the site turns into links (a card also opens its `imgURL`). Only these schemes are kept, so a stored
 // "javascript:" URL can never run on the site; the URL parser is the browser's own, so tricks like "java\tscript:" fail too.
-const LINK_FIELDS = new Set(["href", "link", "gLink", "url", "blog", "imgURL"]);
+const LINK_FIELDS = new Set(["href", "link", "gLink", "demoLink", "url", "blog", "imgURL"]);
 const SAFE_SCHEMES = new Set(["http:", "https:", "mailto:", "tel:"]);
 
 export function isSafeLink(url) {
@@ -109,14 +120,14 @@ export function sectionContent(key, stored) {
   return withDefaults({ [key]: stored.value })[key];
 }
 
-// What the public site renders for one section. Every site reader goes through here (pages and the printed résumé),
+// What the public site renders for one section. Every site reader goes through here (pages and the printed resume),
 // and /admin publishes the same view to GitHub, so hidden items and unsafe links are dropped in this one place.
 export const forSite = (key, stored) => publicView(sectionContent(key, stored));
 
 // The `stats` section is derived, not edited: the home page's figures, so it fetches this small document instead of the
-// whole sections they come from. /admin rewrites it with every save of a source section (admin/adminStore.js).
+// whole sections they come from. /admin writes it with the other public documents (admin/adminStore.js).
 // Each visible job keeps its dates (not a fixed "3Y 11M") so the total stays current; `experience.length` = companies.
-export const STATS_SOURCES = ["experience", "projects", "packages"];
+const STATS_SOURCES = ["experience", "projects", "packages"];
 
 // `view` = the source sections as the site shows them (forSite)
 export function statsFor({ experience, projects, packages }) {

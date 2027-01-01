@@ -8,7 +8,7 @@ import { auth } from "../config/firebaseApp";
 import CodeInput from "./CodeInput";
 
 // Name the authenticator app shows next to the account
-const ISSUER = "Majidev admin";
+const ISSUER = "Majid Ali admin";
 
 // Why a secret could not be made, as the step that unblocks it
 function problemFor(err) {
@@ -99,7 +99,7 @@ export default function TotpSetup({ user }) {
       <Stack spacing={4}>
         <Text>Firebase only adds a second step to an account whose email is verified. Verify {user.email} first:</Text>
         <Button
-          variant="outline"
+          variant="soft"
           onClick={() => sendEmailVerification(user).then(() => setVerificationSent(true), (err) => setError(err.message))}
           isDisabled={verificationSent}
         >
@@ -172,10 +172,10 @@ export default function TotpSetup({ user }) {
   }
 
   return (
-    <Box maxW="30rem" mx="auto" p={{ base: 5, md: 8 }} bg="chakra-body-bg" borderWidth="1px" borderTopWidth="3px" borderTopColor="teal.400" borderRadius="2xl" boxShadow="xl">
+    <Box maxW="30rem" mx="auto" p={{ base: 5, md: 8 }} layerStyle="panel">
       <Stack spacing={6}>
         <Stack spacing={3} align="center" textAlign="center">
-          <Flex boxSize={14} align="center" justify="center" borderRadius="2xl" color="white" fontSize="xl" bgGradient="linear(to-br, teal.400, purple.500)">
+          <Flex boxSize={14} align="center" justify="center" borderRadius="2xl" color="white" fontSize="xl" bg="teal.500">
             <Icon as={FaMobileAlt} />
           </Flex>
           <Heading size="md">Set up two-step sign-in</Heading>

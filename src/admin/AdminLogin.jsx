@@ -97,10 +97,6 @@ export default function AdminLogin() {
 
   return (
     <Flex minH="100dvh" align="center" justify="center" px={4} py={10} position="relative" overflow="hidden">
-      {/* Soft brand-colored glows behind the card */}
-      <Box aria-hidden position="absolute" top="-8rem" left="-6rem" boxSize="26rem" borderRadius="full" bg="teal.400" opacity={0.25} filter="blur(90px)" />
-      <Box aria-hidden position="absolute" bottom="-9rem" right="-6rem" boxSize="28rem" borderRadius="full" bg="purple.500" opacity={0.25} filter="blur(100px)" />
-
       <Box
         as="form"
         onSubmit={submit}
@@ -108,16 +104,11 @@ export default function AdminLogin() {
         w="100%"
         maxW="26rem"
         p={{ base: 6, md: 8 }}
-        bg="chakra-body-bg"
-        borderWidth="1px"
-        borderTopWidth="3px"
-        borderTopColor="teal.400"
-        borderRadius="2xl"
-        boxShadow="2xl"
+        layerStyle="panel"
       >
         <Stack spacing={6}>
           <Stack spacing={3} align="center" textAlign="center">
-            <Flex boxSize={16} align="center" justify="center" borderRadius="2xl" color="white" fontSize="2xl" bgGradient="linear(to-br, teal.400, purple.500)" boxShadow="0 10px 30px rgba(56,178,172,0.35)">
+            <Flex boxSize={16} align="center" justify="center" borderRadius="2xl" color="white" fontSize="2xl" bg="teal.500">
               <Icon as={resolver ? FaMobileAlt : FaUserShield} />
             </Flex>
             <Box>
@@ -210,11 +201,11 @@ export default function AdminLogin() {
 
           <Text fontSize="sm" textAlign="center" opacity={0.7}>
             {resolver ? (
-              <Link as="button" type="button" onClick={startOver} color="teal.400">
+              <Link as="button" type="button" onClick={startOver} color="teal.500" _dark={{ color: "teal.300" }}>
                 ← Use a different account
               </Link>
             ) : (
-              <Link href="/" color="teal.400">
+              <Link href="/" color="teal.500" _dark={{ color: "teal.300" }}>
                 ← Back to site
               </Link>
             )}

@@ -1,84 +1,62 @@
-import {
-  Step,
-  StepDescription,
-  StepIndicator,
-  StepSeparator,
-  StepStatus,
-  StepTitle,
-  Stepper,
-  Text,
-  useBreakpointValue,
-  useSteps,
-} from "@chakra-ui/react";
-import { Element } from "react-scroll";
+import { Box, Card, CardBody, Flex, Heading, HStack, Icon, Text } from "@chakra-ui/react";
+import { FaCalendarAlt, FaGraduationCap, FaUniversity } from "react-icons/fa";
 import useContent from "../hooks/useContent";
+import useScrollToHash from "../hooks/useScrollToHash";
+import CardGrid from "../ui/CardGrid";
+import CardImage from "../ui/CardImage";
 import SectionHeader from "../ui/SectionHeader";
-import { motion } from "framer-motion";
-import TimelineCard from "../ui/TimelineCard";
-import { fadeInUp } from "../data/fadeInUpTransitionConfig";
 
+// Under the jobs on the Experience page
 const Education = () => {
+  const ref = useScrollToHash("education");
   const educationData = useContent("education");
-  const { activeStep } = useSteps({
-    index: 0,
-    count: educationData.length,
-  });
-
-  const stepperSize = useBreakpointValue({ base: "sm", md: "md", lg: "lg" });
-  const titleFontSize = useBreakpointValue({ base: "md", md: "lg" });
-  const descriptionFontSize = useBreakpointValue({ base: "sm", md: "md" });
 
   return (
-    <Element id="education">
-      <SectionHeader heading="Education" />
+    <Box as="section" id="education" ref={ref} mt={[8, 12]} scrollMarginTop="6rem">
+      <SectionHeader as="h2" heading="Education" />
 
-      <Stepper
-        size={stepperSize}
-        colorScheme="green"
-        index={activeStep}
-        orientation="vertical"
-        gap={[2, 5]}
-        width={["100%", "95%"]}
-        marginTop={[2, 5]}
-      >
-        {educationData.map((education, index) => (
-          <motion.div
+      <CardGrid>
+        {educationData.map(({ degree, institution, duration, imgURL, imgCaption }, index) => (
+          <Card
             key={index}
-            initial="hidden"
-            whileInView="visible"
-            variants={fadeInUp}
-            viewport={{ once: true }}
-            style={{ width: "100%" }}
+            height="100%"
+            variant="filled"
+            bg="card"
+            borderRadius="2xl"
+            overflow="hidden"
+            role="group"
+            transition="transform 0.3s ease, box-shadow 0.3s ease"
+            _hover={{ transform: "translateY(-4px)", boxShadow: "xl" }}
           >
-            <Step key={index} width="100%">
-              <StepIndicator>
-                <StepStatus
-                  complete={<Text fontSize="xl">🎓</Text>}
-                  incomplete={<Text fontSize="xl">🎓</Text>}
-                  active={<Text fontSize="xl">📖</Text>}
-                />
-              </StepIndicator>
+            {imgURL && <CardImage src={imgURL} alt={`Campus of ${institution}`} title={imgCaption} aspectRatio="3 / 2" />}
 
-              <TimelineCard>
-                <StepTitle fontSize={titleFontSize} fontWeight="bold">
-                  {education.degree}
-                </StepTitle>
+            <CardBody p={[4, 6]}>
+              <Flex gap={4} align="flex-start">
+                <Flex boxSize={12} flexShrink={0} align="center" justify="center" borderRadius="xl" bg="teal.500" color="white">
+                  <Icon as={FaGraduationCap} boxSize={6} aria-hidden />
+                </Flex>
 
-                <StepDescription fontSize={descriptionFontSize} color="teal.500" fontWeight="600">
-                  {education.institution}
-                </StepDescription>
-
-                <Text fontSize="sm" opacity={0.6} mt={1}>
-                  {education.duration}
-                </Text>
-              </TimelineCard>
-
-              <StepSeparator />
-            </Step>
-          </motion.div>
+                <Box minW={0}>
+                  <Heading as="h3" size="md" lineHeight="1.3">
+                    {degree}
+                  </Heading>
+                  <HStack mt={2} color="teal.500" _dark={{ color: "teal.300" }} fontWeight="600">
+                    <Icon as={FaUniversity} flexShrink={0} aria-hidden />
+                    <Text>{institution}</Text>
+                  </HStack>
+                  {duration && (
+                    <HStack mt={2} fontSize="sm" opacity={0.75}>
+                      <Icon as={FaCalendarAlt} flexShrink={0} aria-hidden />
+                      <Text>{duration}</Text>
+                    </HStack>
+                  )}
+                </Box>
+              </Flex>
+            </CardBody>
+          </Card>
         ))}
-      </Stepper>
-    </Element>
+      </CardGrid>
+    </Box>
   );
 };
 

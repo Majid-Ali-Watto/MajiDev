@@ -12,7 +12,7 @@ export default function ThemeToggleButton() {
 	const reduceMotion = usePrefersReducedMotion();
 	const [isAnimating, setIsAnimating] = useState(false);
 	const timers = useRef([]);
-	const overlayColor = colorMode === "light" ? "#1A202C" : "#FFFFFF";
+	const overlayColor = colorMode === "light" ? "#1b1d20" : "#FFFFFF";
 
 	useEffect(() => {
 		const pending = timers;
@@ -46,7 +46,7 @@ export default function ThemeToggleButton() {
 					className="theme-transition-overlay"
 				/>
 			)}
-			<Box position="fixed" bottom="1rem" right="1rem" zIndex="10000">
+			<Box position="fixed" bottom="1rem" right="1rem" zIndex={isAnimating ? 10000 : 1100 /* below the chat, which fills a phone's screen, and dialogs */}>
 				<IconButton
 					aria-label="Toggle Theme"
 					icon={colorMode === "light" ? <FaMoon /> : <FaSun />}

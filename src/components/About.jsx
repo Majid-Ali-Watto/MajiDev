@@ -26,8 +26,7 @@ function About({ about }) {
         viewport={{ once: true }}
       >
         <Card
-          variant="outline"
-          borderWidth="1px"
+          bg="card"
           borderRadius="lg"
           overflow="hidden"
           transition="transform 0.3s ease, box-shadow 0.3s ease"
@@ -37,7 +36,7 @@ function About({ about }) {
             <Text fontSize="md">
               <Highlight
                 query={[
-                  "Full Stack Web Developer",
+                  "Full Stack Software Engineer",
                   "Vue.js",
                   "Nuxt.js",
                   "React",
@@ -48,10 +47,10 @@ function About({ about }) {
                   "Kafka",
                   "LocalhostOnly.tech",
                 ]}
-                styles={{ color: "green.500", textAlign: "left" }}
+                styles={{ color: "inherit", fontWeight: "600", textAlign: "left" }}
               >
                 {about?.replace("Y-M-D", `(${getTotalExperince(experience)})`) ||
-                  `Full Stack Web Developer with (${getTotalExperince(experience)}) of experience, building end-to-end products across Vue.js, Nuxt.js, React, and TypeScript on the frontend, and Python/FastAPI microservices with gRPC and Kafka on the backend. Experienced with MSSQL, Redis, Docker, Kong API Gateway, and CI/CD pipelines with Prometheus, Grafana, and ELK Stack observability. Currently building LocalhostOnly.tech, a full-stack software delivery company for founders and lean teams — launching soon.`}
+                  `Full Stack Software Engineer with (${getTotalExperince(experience)}) of experience, building end-to-end products across Vue.js, Nuxt.js, React, and TypeScript on the frontend, and Python/FastAPI microservices with gRPC and Kafka on the backend. Experienced with MSSQL, Redis, Docker, Kong API Gateway, and CI/CD pipelines with Prometheus, Grafana, and ELK Stack observability. Currently building LocalhostOnly.tech, a full-stack software delivery company for founders and lean teams — launching soon.`}
               </Highlight>
             </Text>
           </CardBody>

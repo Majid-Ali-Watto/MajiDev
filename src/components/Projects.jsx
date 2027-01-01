@@ -1,75 +1,64 @@
 /** @format */
 
-import { Button, Flex, Icon, Text } from "@chakra-ui/react";
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { Box, Button, Flex } from "@chakra-ui/react";
+import { FaGithub } from "react-icons/fa";
+import { FaNpm } from "react-icons/fa6";
+import { useSearchParams } from "react-router-dom";
 import useContent from "../hooks/useContent";
 import CardsList from "../ui/CardsList";
-import { devGithub } from "../data/generic-data";
-import { fadeInUp } from "../data/fadeInUpTransitionConfig";
+import CtaBanner from "../ui/CtaBanner";
+import Packages from "./Packages";
+import { devGithub, devNpm } from "../data/generic-data";
+import { projectTypes } from "../data/projectTypes";
 
-// Below the grid: everything else lives on GitHub
-function ExploreMore() {
-	return (
-		<motion.div initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}>
-			<Flex
-				mt={[6, 8]}
-				p={[4, 6]}
-				direction={{ base: "column", md: "row" }}
-				align="center"
-				justify="space-between"
-				gap={4}
-				borderRadius="xl"
-				borderWidth="1px"
-				borderColor="rgba(56, 178, 172, 0.25)"
-				bgGradient="linear(135deg, rgba(56, 178, 172, 0.06), rgba(128, 90, 213, 0.06))"
-				textAlign={{ base: "center", md: "left" }}
-			>
-				<Flex align="center" gap={4} direction={{ base: "column", md: "row" }}>
-					<Flex boxSize={12} flexShrink={0} align="center" justify="center" borderRadius="xl" color="white" fontSize="2xl" bgGradient="linear(to-br, teal.400, purple.500)">
-						<Icon as={FaGithub} />
-					</Flex>
-					<div>
-						<Text fontWeight="700" fontSize="lg">
-							Want to see more?
-						</Text>
-						<Text fontSize="sm" opacity={0.75}>
-							Explore the rest of my projects, experiments and open-source work on GitHub.
-						</Text>
-					</div>
-				</Flex>
-				<Button
-					as="a"
-					href={devGithub}
-					target="_blank"
-					rel="noopener noreferrer"
-					colorScheme="teal"
-					leftIcon={<FaGithub />}
-					rightIcon={<FaExternalLinkAlt size="0.7em" />}
-					flexShrink={0}
-					_hover={{ transform: "translateY(-2px)", boxShadow: "lg" }}
-					transition="all 0.2s"
-				>
-					Explore on GitHub
-				</Button>
-			</Flex>
-		</motion.div>
-	);
-}
+const ALL = "All";
 
 function Projects() {
 	const projects = useContent("projects");
+	const [params, setParams] = useSearchParams(); // in the address, so a filtered list can be shared
+	const countOf = (type) => projects.filter(({ category }) => category === type).length;
+	const types = projectTypes.filter(countOf);
+	const shown = types.find((type) => type === params.get("type")) ?? ALL;
 	return (
 		<>
 			<CardsList
 				id="projects"
 				heading="Projects"
-				list={projects}
+				list={shown === ALL ? projects : projects.filter(({ category }) => category === shown)}
 				buttons={["Live Preview", "Visit GitHub"]}
-				showAll
 				preview
-			/>
-			<ExploreMore />
+			>
+				{types.length > 1 && (
+					<Flex role="group" aria-label="Filter projects" wrap="wrap" gap={2} mb={[4, 6]}>
+						{[ALL, ...types].map((type) => (
+							<Button
+								key={type}
+								size="sm"
+								borderRadius="full"
+								{...(type === shown ? { colorScheme: "teal" } : { bg: "card" })}
+								aria-pressed={type === shown}
+								onClick={() => setParams(type === ALL ? {} : { type }, { replace: true, preventScrollReset: true })}
+							>
+								{type}
+								<Box as="span" ml={2} fontWeight="500" opacity={type === shown ? 1 : 0.7}>
+									{type === ALL ? projects.length : countOf(type)}
+								</Box>
+							</Button>
+						))}
+					</Flex>
+				)}
+			</CardsList>
+			<Packages />
+			<CtaBanner icon={FaGithub} title="Want to see more?" text="Explore the rest of my projects, experiments and open-source work.">
+				<Flex gap={3} wrap="wrap" justify="center" flexShrink={0}>
+					<Button as="a" href={devNpm} target="_blank" rel="noopener noreferrer" variant="soft" leftIcon={<FaNpm />}>
+						npm profile
+					</Button>
+					<Button as="a" href={devGithub} target="_blank" rel="noopener noreferrer" colorScheme="teal" leftIcon={<FaGithub />}>
+						Explore on GitHub
+					</Button>
+				</Flex>
+			</CtaBanner>
 		</>
 	);
 }

@@ -21,17 +21,21 @@ import {
   IconButton,
   Image,
   Input,
+  InputGroup,
+  InputLeftElement,
   Select,
   SimpleGrid,
   Text,
   Textarea,
 } from "@chakra-ui/react";
-import { FaArrowDown, FaArrowUp, FaEye, FaEyeSlash, FaImage, FaPlus, FaTrash, FaUpload } from "react-icons/fa";
-import { emptyValue, optionLabel, optionValue } from "./adminSchemas";
+import { FaArrowDown, FaArrowUp, FaEye, FaEyeSlash, FaImage, FaPlus, FaSearch, FaTrash, FaUpload } from "react-icons/fa";
+import { emptyValue, itemTitle, optionLabel, optionValue } from "./adminSchemas";
 import { AdminContent } from "./adminContent";
 import { VISIBLE } from "../data/siteContent";
 import { scaleImage, resizeImage } from "./resizeImage";
 import { saveImage } from "./adminStore";
+import DraftButton from "./DraftButton";
+import { API_URL } from "../config/apiUrl";
 import useImageSrc from "../hooks/useImageSrc";
 import { uploadedImageId } from "../utils/uploadedImage";
 
@@ -87,12 +91,12 @@ function ImageInput({ value, onChange, options, label }) {
 
   return (
     <HStack spacing={4} align="center">
-      <Flex boxSize={options.size >= 256 ? 28 : 16} flexShrink={0} align="center" justify="center" overflow="hidden" borderRadius="xl" borderWidth="1px" borderStyle={value ? "solid" : "dashed"} bg="blackAlpha.50" _dark={{ bg: "whiteAlpha.50" }}>
+      <Flex boxSize={options.size >= 256 ? 28 : 16} flexShrink={0} align="center" justify="center" overflow="hidden" borderRadius="xl" bg="var(--field-bg)">
         {value ? <Image src={value} alt={`${label} preview`} boxSize="100%" objectFit="cover" /> : <Icon as={FaImage} opacity={0.4} boxSize={6} />}
       </Flex>
       <Box>
         <HStack>
-          <Button size="sm" leftIcon={<FaUpload />} colorScheme="teal" variant="outline" isLoading={busy} onClick={() => inputRef.current.click()}>
+          <Button size="sm" leftIcon={<FaUpload />} variant="soft" isLoading={busy} onClick={() => inputRef.current.click()}>
             {value ? "Replace" : "Upload"}
           </Button>
           {value && (
@@ -143,12 +147,12 @@ function CardImageInput({ value, onChange, label }) {
     <>
       <HStack>
         <Input {...focus} value={value} onChange={(e) => onChange(e.target.value)} />
-        <Button size="md" flexShrink={0} leftIcon={<FaUpload />} colorScheme="teal" variant="outline" isLoading={busy} onClick={() => inputRef.current.click()}>
+        <Button size="md" flexShrink={0} leftIcon={<FaUpload />} variant="soft" isLoading={busy} onClick={() => inputRef.current.click()}>
           Upload
         </Button>
         <input ref={inputRef} type="file" accept="image/*" hidden aria-label={`Choose ${label}`} onChange={pick} />
       </HStack>
-      {preview && <Image mt={2} src={preview} alt={`${label} preview`} maxH="7rem" borderRadius="md" borderWidth="1px" />}
+      {preview && <Image mt={2} src={preview} alt={`${label} preview`} maxH="7rem" borderRadius="md" />}
       {error && (
         <Text mt={2} fontSize="xs" color="red.400" role="alert">
           {error}
@@ -174,7 +178,7 @@ function ChoicesInput({ options, value, onChange }) {
   }
 
   return (
-    <Box borderWidth="1px" borderRadius="lg" p={3} maxH="20rem" overflowY="auto">
+    <Box borderRadius="lg" bg="var(--field-bg)" p={3} maxH="20rem" overflowY="auto">
       <HStack justify="space-between" mb={2}>
         <Text fontSize="xs" opacity={0.7}>
           {checked.length} of {all.length} ticked
@@ -251,6 +255,7 @@ function Field({ field, value, onChange, item }) {
         {label}
       </FormLabel>
       {control}
+      {field.draft && API_URL && <DraftButton project={item} onUse={onChange} />}
       {hint && <FormHelperText fontSize="xs">{hint}</FormHelperText>}
     </FormControl>
   );
@@ -295,11 +300,25 @@ Fields.propTypes = {
   onDefaultChange: PropTypes.func,
 };
 
-// `field` = { label, fields, prepend?, itemTitle?, titleKey? }. Used for nested lists and, by SectionEditor, for a whole section.
+const SEARCH_FROM = 6; // a shorter list is quicker to scan than to search
+
+// A list item's picture, beside its title
+function Thumbnail({ src }) {
+  const address = useImageSrc(src);
+  return <Image src={address || undefined} alt="" loading="lazy" referrerPolicy="no-referrer" flexShrink={0} mr={3} w="3.5rem" aspectRatio="16 / 9" objectFit="cover" borderRadius="md" bg="blackAlpha.100" _dark={{ bg: "whiteAlpha.100" }} />;
+}
+Thumbnail.propTypes = { src: PropTypes.string.isRequired };
+
+// `field` = { label, fields, max?, prepend?, itemTitle?, titleKey?, itemAction? }. Used for nested lists and, by SectionEditor, for a whole section.
 // Every item has an eye toggle: a hidden item stays saved but the site leaves it out (see VISIBLE in data/siteContent).
 export function ListField({ field, value, onChange, nested }) {
   const [open, setOpen] = useState([]);
-  const titleOf = (item) => (field.itemTitle ? field.itemTitle(item) : item[field.titleKey ?? field.fields[0].name]) || "(untitled)";
+  const [query, setQuery] = useState("");
+  const titleOf = (item) => itemTitle(field, item) || "(untitled)";
+  const { itemAction } = field;
+  const search = query.trim().toLowerCase();
+  const matches = (item) => !search || JSON.stringify(Object.values(item)).toLowerCase().includes(search);
+  const found = value.filter(matches).length;
 
   const hidden = (item) => item[VISIBLE] === false;
 
@@ -322,33 +341,41 @@ export function ListField({ field, value, onChange, nested }) {
     const item = emptyValue(field.fields);
     onChange(field.prepend ? [item, ...value] : [...value, item]);
     setOpen([field.prepend ? 0 : value.length]);
+    setQuery("");
   };
 
   return (
-    <Box
-      p={nested ? 4 : 0}
-      borderRadius="xl"
-      borderWidth={nested ? "1px" : 0}
-      borderStyle="dashed"
-      bg={nested ? "blackAlpha.50" : "transparent"}
-      _dark={nested ? { bg: "whiteAlpha.50" } : undefined}
-    >
+    <Box p={nested ? "var(--nested-p)" : 0} borderRadius="xl" bg={nested ? "var(--nested-bg)" : undefined}>
       <HStack justify="space-between" mb={3}>
         <HStack>
           <Text fontWeight="700" fontSize={nested ? "sm" : "md"}>
             {field.label}
           </Text>
           <Badge borderRadius="full" px={2} colorScheme="teal" variant="subtle">
-            {value.length}
+            {field.max ? `${value.length} of ${field.max}` : value.length}
           </Badge>
         </HStack>
-        <Button size="sm" leftIcon={<FaPlus />} colorScheme="teal" variant={nested ? "outline" : "solid"} onClick={add}>
+        <Button size="sm" leftIcon={<FaPlus />} colorScheme="teal" variant={nested ? "soft" : "solid"} onClick={add} isDisabled={value.length >= field.max}>
           Add
         </Button>
       </HStack>
 
+      {!nested && value.length >= SEARCH_FROM && (
+        <InputGroup size="sm" mb={3}>
+          <InputLeftElement pointerEvents="none">
+            <Icon as={FaSearch} opacity={0.5} />
+          </InputLeftElement>
+          <Input {...focus} type="search" borderRadius="lg" aria-label={`Search ${field.label}`} placeholder={`Search ${value.length} ${field.label.toLowerCase()}`} value={query} onChange={(e) => setQuery(e.target.value)} />
+        </InputGroup>
+      )}
+      {search && (
+        <Text mb={3} fontSize="sm" opacity={0.7} role="status">
+          {found ? `${found} of ${value.length} match` : "Nothing matches"}
+        </Text>
+      )}
+
       {value.length === 0 && (
-        <Text fontSize="sm" opacity={0.6} textAlign="center" py={6} borderWidth="1px" borderStyle="dashed" borderRadius="xl">
+        <Text fontSize="sm" opacity={0.6} textAlign="center" py={6} borderRadius="xl" bg="card">
           Nothing here yet — click Add to create the first one.
         </Text>
       )}
@@ -357,22 +384,22 @@ export function ListField({ field, value, onChange, nested }) {
         {value.map((item, i) => (
           <AccordionItem
             key={i}
+            display={matches(item) ? undefined : "none"} // stays in the list: open panels are positional
             mb={3}
-            borderWidth="1px"
-            borderRadius="xl"
+            border="none"
+            layerStyle="card"
             overflow="hidden"
-            bg="chakra-body-bg"
             transition="box-shadow 0.2s ease"
             _hover={{ boxShadow: "md" }}
-            _last={{ borderBottomWidth: "1px" }}
           >
             {({ isExpanded }) => (
               <>
-                <HStack pr={2} spacing={1}>
-                  <AccordionButton py={3} _hover={{ bg: "transparent" }} borderRadius="xl">
-                    <Badge borderRadius="full" mr={3} px={2} colorScheme="purple" variant="subtle">
+                <Flex direction={{ base: "column", sm: "row" }} align={{ base: "stretch", sm: "center" }}>
+                  <AccordionButton flex={1} minW={0} py={3} _hover={{ bg: "transparent" }} borderRadius="xl">
+                    <Badge borderRadius="full" mr={3} px={2} colorScheme="gray" variant="subtle">
                       {i + 1}
                     </Badge>
+                    {item.imgURL && <Thumbnail src={item.imgURL} />}
                     <Text flex="1" textAlign="left" fontSize="sm" fontWeight="600" noOfLines={1} opacity={hidden(item) ? 0.5 : 1}>
                       {titleOf(item)}
                     </Text>
@@ -383,21 +410,34 @@ export function ListField({ field, value, onChange, nested }) {
                     )}
                     <AccordionIcon />
                   </AccordionButton>
-                  <IconButton
-                    aria-label={hidden(item) ? "Show on site" : "Hide from site"}
-                    aria-pressed={hidden(item)}
-                    title={hidden(item) ? "Hidden — click to show" : "Visible — click to hide"}
-                    size="sm"
-                    variant="ghost"
-                    icon={hidden(item) ? <FaEyeSlash /> : <FaEye />}
-                    onClick={() => toggleVisible(i)}
-                  />
-                  <IconButton aria-label="Move up" size="sm" variant="ghost" icon={<FaArrowUp />} isDisabled={i === 0} onClick={() => move(i, -1)} />
-                  <IconButton aria-label="Move down" size="sm" variant="ghost" icon={<FaArrowDown />} isDisabled={i === value.length - 1} onClick={() => move(i, 1)} />
-                  <IconButton aria-label="Delete" size="sm" colorScheme="red" variant="ghost" icon={<FaTrash />} onClick={() => remove(i)} />
-                </HStack>
+                  <HStack spacing={1} justify="flex-end" flexShrink={0} px={2} pb={{ base: 2, sm: 0 }}>
+                    {itemAction && (
+                      <IconButton
+                        aria-label={itemAction.label}
+                        title={itemAction.label}
+                        size="sm"
+                        variant="ghost"
+                        icon={<Icon as={itemAction.icon} />}
+                        isDisabled={itemAction.isDisabled(item)}
+                        onClick={() => itemAction.run(item)}
+                      />
+                    )}
+                    <IconButton
+                      aria-label={hidden(item) ? "Show on site" : "Hide from site"}
+                      aria-pressed={hidden(item)}
+                      title={hidden(item) ? "Hidden — click to show" : "Visible — click to hide"}
+                      size="sm"
+                      variant="ghost"
+                      icon={hidden(item) ? <FaEyeSlash /> : <FaEye />}
+                      onClick={() => toggleVisible(i)}
+                    />
+                    <IconButton aria-label="Move up" size="sm" variant="ghost" icon={<FaArrowUp />} isDisabled={i === 0 || !!search} onClick={() => move(i, -1)} />
+                    <IconButton aria-label="Move down" size="sm" variant="ghost" icon={<FaArrowDown />} isDisabled={i === value.length - 1 || !!search} onClick={() => move(i, 1)} />
+                    <IconButton aria-label="Delete" size="sm" colorScheme="red" variant="ghost" icon={<FaTrash />} onClick={() => remove(i)} />
+                  </HStack>
+                </Flex>
                 {isExpanded && (
-                  <AccordionPanel borderTopWidth="1px" pt={5} pb={6}>
+                  <AccordionPanel pt={3} pb={6}>
                     <Fields fields={field.fields} value={item} onChange={(next) => onChange(value.map((existing, k) => (k === i ? next : existing)))} />
                   </AccordionPanel>
                 )}

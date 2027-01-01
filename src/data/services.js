@@ -3,7 +3,7 @@ import { hireMeLink } from "./generic-data";
 const link = hireMeLink;
 export const services = [
   {
-    title: "Full Stack Web Development",
+    title: "Full Stack Development",
     imgURL: "/web-dev.webp",
     link,
     description:
@@ -15,6 +15,13 @@ export const services = [
     link,
     description:
       "Design and build RESTful and gRPC microservices with Python/FastAPI. Event-driven architecture with Apache Kafka, API gateway management with Kong, and Redis caching layers.",
+  },
+  {
+    title: "AI Tools & Agents",
+    imgURL: "/covers/ai-tools.webp",
+    link,
+    description:
+      "AI tools that work with your own systems: MCP servers that give AI safe access to your code and databases, AI agents that take on routine work, assistants that answer from your own content (RAG), and features built on the Claude API.",
   },
   {
     title: "Database & Infrastructure",

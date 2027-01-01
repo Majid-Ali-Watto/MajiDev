@@ -1,15 +1,17 @@
 /** @format */
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import PropTypes from "prop-types";
 import { Element } from "react-scroll";
 import StatsSkeleton from "../skeletons/StatsSkeleton";
+import Recommendations from "./Recommendations";
+import lazyWithReload from "../utils/lazyWithReload";
 
-const Stats = lazy(() => import("./Stats"));
+const Stats = lazyWithReload(() => import("./Stats"));
+const FeaturedProjects = lazyWithReload(() => import("./FeaturedProjects"));
 import {
   Box,
   Heading,
   Text,
-  VStack,
   HStack,
   Icon,
   Highlight,
@@ -23,9 +25,17 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "../data/fadeInUpTransitionConfig";
 import { getTotalExperince } from "../utils/getExpYears";
 import useContent from "../hooks/useContent";
-import { FaMapMarkerAlt, FaBriefcase, FaCode } from "react-icons/fa";
+import { FaMapMarkerAlt, FaCode } from "react-icons/fa";
 
 const FALLBACK_IMAGE = "/majid2.webp";
+
+// "4Y 1M" → "4 years and 1 month"
+const inWords = (total) =>
+  total
+    .match(/\d+/g)
+    .map((n, i) => Number(n) && `${n} ${i ? "month" : "year"}${n === "1" ? "" : "s"}`)
+    .filter(Boolean)
+    .join(" and ");
 
 // The floating, tilted frame around the profile photo; holds the photo or, while it loads, a placeholder of the same size
 function PhotoFrame({ children }) {
@@ -47,7 +57,7 @@ function PhotoFrame({ children }) {
       <Box
         role="group"
         position="relative"
-        w={{ base: "clamp(150px, 50vw, 200px)", md: "clamp(220px, 28vw, 440px)" }}
+        w={{ base: "clamp(150px, 50vw, 200px)", md: "clamp(220px, 27vw, 440px)" }}
         aspectRatio={1}
       >
         <Box
@@ -55,9 +65,9 @@ function PhotoFrame({ children }) {
           position="absolute"
           inset={0}
           borderRadius="3xl"
-          bgGradient="linear(to-br, teal.400, purple.500)"
+          bg="teal.500"
           transform="rotate(6deg)"
-          boxShadow="0 12px 48px rgba(56, 178, 172, 0.35)"
+          boxShadow="lg"
           transition="transform 0.5s ease"
           _groupHover={{ transform: "rotate(0deg) scale(1.04)" }}
         />
@@ -67,14 +77,14 @@ function PhotoFrame({ children }) {
           position="absolute"
           right="-0.5rem"
           bottom="1rem"
-          boxSize={{ base: 9, md: 11 }}
+          boxSize={{ base: 9, md: 12 }}
           align="center"
           justify="center"
           borderRadius="xl"
-          bg="chakra-body-bg"
+          bg="card"
           color="teal.500"
+          _dark={{ color: "teal.300" }}
           boxShadow="lg"
-          borderWidth="1px"
         >
           <Icon as={FaCode} />
         </Flex>
@@ -93,7 +103,7 @@ const photoProps = {
   h: "100%",
   borderRadius: "3xl",
   borderWidth: "4px",
-  borderColor: "chakra-body-bg",
+  borderColor: "panel",
 };
 
 // The admin's photo (useContent "photo": fetched apart from the intro text), else the built-in one
@@ -128,92 +138,73 @@ export default function MyIntro({
   const { devName } = useContent("settings");
   const { experience } = useContent("stats"); // job dates only, for the total
   const { paragraph: about } = useContent("about");
-  const aboutText =
-    about?.replace("Y-M-D", `(${getTotalExperince(experience)})`) ||
-    `Full Stack Web Developer with (${getTotalExperince(experience)}) of experience, building end-to-end products across Vue.js, Nuxt.js, React, and TypeScript on the frontend, and Python/FastAPI microservices with gRPC and Kafka on the backend. Experienced with MSSQL, Redis, Docker, Kong API Gateway, and CI/CD pipelines with Prometheus, Grafana, and ELK Stack observability. Currently building LocalhostOnly.tech, a full-stack software delivery company for founders and lean teams — launching soon.`;
+  const aboutText = about.replace("Y-M-D", inWords(getTotalExperince(experience)));
 
   return (
     <>
-      <Element id="home">
-        <Box
-          display="flex"
-          flexDirection={{ base: "column", md: "row" }}
-          minH={{ base: "auto", md: "calc(100dvh - 4rem)" }}
-          alignItems="center"
-          justifyContent={{ base: "center", md: "space-around" }}
-          px={{ base: 2, md: 8 }}
-          pt={{ base: "5rem", md: 0 }}
-          pb={{ base: 6, md: 0 }}
-          gap={{ base: 8, md: 0 }}
-        >
-          <PhotoFrame>
-            {/* The text never waits for the photo: until it arrives, a placeholder holds its place */}
-            <Suspense fallback={<Skeleton {...photoProps} startColor="whiteAlpha.300" endColor="whiteAlpha.500" />}>
-              <ProfilePhoto alt={devName ? `${devName}'s profile` : "Developer's profile image"} />
-            </Suspense>
-          </PhotoFrame>
+      {/* The intro and the figures fill the first screen down to the chat button, up to a limit on tall ones */}
+      <Flex direction="column" minH={{ md: "min(calc(100dvh - 11rem), 52rem)" }}>
+        <Box as={Element} id="home" flex={1} display="flex" flexDirection={{ base: "column-reverse", md: "row" }} alignItems="center" gap={{ base: 8, lg: 12 }} px={{ base: 2, xl: 8 }} pt={{ base: 4, md: 0 }} pb={8}>
+          <Box flex={1.4} minW={0}>
+            <motion.div initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}>
+              <Heading as="h1" fontSize="clamp(2.5rem, 4.5vw, 4rem)" lineHeight="1.1" letterSpacing="tight" textAlign="left">
+                {devName}
+              </Heading>
+              <AnimatedText />
+              <HStack spacing={1.5} mt={2} opacity={0.7} fontSize="sm">
+                <Icon as={FaMapMarkerAlt} aria-hidden />
+                <Text>{devLocation}</Text>
+              </HStack>
 
-          <VStack spacing={4} align="center" className="intro">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              variants={fadeInUp}
-              viewport={{ once: true }}
-            >
-              <VStack spacing={3} align="center">
-                <Heading as="h1" className="dev-name" textAlign="center">
-                  {devName}
-                </Heading>
+              <Text mt={5} mb={7} maxW="44rem" fontSize={{ base: "md", "2xl": "lg" }} lineHeight="1.7">
+                <Highlight
+                  query={[
+                    "full stack software engineer",
+                    "Vue.js",
+                    "Nuxt.js",
+                    "React",
+                    "TypeScript",
+                    "Python",
+                    "FastAPI",
+                    "gRPC",
+                    "Kafka",
+                    "LocalhostOnly.tech",
+                    "Vue",
+                    "Nuxt",
+                    "ShadowDev",
+                    "SQLiteMCP Studio",
+                    "mssql-mcp",
+                  ]}
+                  styles={{ color: "inherit", fontWeight: "600" }}
+                >
+                  {aboutText}
+                </Highlight>
+              </Text>
 
-                <AnimatedText />
-
-                <HStack spacing={4} flexWrap="wrap" justifyContent="center">
-                  <HStack spacing={1}>
-                    <Icon as={FaMapMarkerAlt} color="green.500" boxSize={3.5} />
-                    <Text fontSize="sm" opacity={0.7}>
-                      {devLocation}
-                    </Text>
-                  </HStack>
-                  <HStack spacing={1}>
-                    <Icon as={FaBriefcase} color="green.500" boxSize={3.5} />
-                    <Text fontSize="sm" opacity={0.7}>
-                      {getTotalExperince(experience)} Experience
-                    </Text>
-                  </HStack>
-                </HStack>
-
-                <Box maxW="600px" textAlign="center" px={2} pb={4}>
-                  <Text fontSize={["sm", "md"]} lineHeight="1.7">
-                    <Highlight
-                      query={[
-                        "Full Stack Web Developer",
-                        "Vue.js",
-                        "Nuxt.js",
-                        "React",
-                        "TypeScript",
-                        "Python",
-                        "FastAPI",
-                        "gRPC",
-                        "Kafka",
-                        "LocalhostOnly.tech",
-                      ]}
-                      styles={{ color: "green.500" }}
-                    >
-                      {aboutText}
-                    </Highlight>
-                  </Text>
-                </Box>
-
-                <Contact />
-              </VStack>
+              <Contact />
             </motion.div>
-          </VStack>
-        </Box>
-      </Element>
+          </Box>
 
-      <Suspense fallback={StatsSkeleton}>
-        <Stats />
+          <Flex flex={1} justify="center">
+            <PhotoFrame>
+              {/* The text never waits for the photo: until it arrives, a placeholder holds its place */}
+              <Suspense fallback={<Skeleton {...photoProps} startColor="whiteAlpha.300" endColor="whiteAlpha.500" />}>
+                <ProfilePhoto alt={devName ? `${devName}'s profile` : "Developer's profile image"} />
+              </Suspense>
+            </PhotoFrame>
+          </Flex>
+        </Box>
+
+        <Suspense fallback={StatsSkeleton}>
+          <Stats />
+        </Suspense>
+      </Flex>
+
+      <Suspense fallback={null}>
+        <FeaturedProjects />
       </Suspense>
+
+      <Recommendations />
     </>
   );
 }
