@@ -122,14 +122,14 @@ export const experienceData = [
     endDate: "2025-04-25",
     projects: [
       {
-        name: "Bank Al-Habib Limited Core Banking System",
+        name: "Core Banking System for a Major Pakistani Bank",
         about:
-          "A front-end modernization of Bank Al-Habib's core banking system, migrating from legacy Java to a micro front-end architecture using Vue.js and React.js, integrated with Node.js and Express.js APIs.",
+          "A front-end modernization of a major Pakistani commercial bank's core banking system, migrating from legacy Java to a micro front-end architecture using Vue.js and React.js, integrated with Node.js and Express.js APIs.",
         description: [
           {
             description:
-              "Worked in the team that migrated Bank Al-Habib's core banking system from legacy Java to Vue.js and React.js.",
-            highlightQuery: ["Vue.js", "React.js", "Bank Al-Habib"],
+              "Worked in the team that migrated a major Pakistani commercial bank's core banking system from legacy Java to Vue.js and React.js.",
+            highlightQuery: ["Vue.js", "React.js", "core banking system"],
           },
           {
             description:
