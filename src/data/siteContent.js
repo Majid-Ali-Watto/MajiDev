@@ -15,9 +15,14 @@ import { uploadedImageId } from "../utils/uploadedImage";
 
 // Built-in defaults. A Firestore `{key}/content` document overrides its section (edited from /admin).
 export const siteContent = {
-  // Developer photo and intro paragraph. Empty: Intro and the printed resume use the built-in photo and text.
+  // Developer photo (empty: the built-in one) and intro paragraph, where "Y-M-D" becomes the total experience.
   // `recommendations`: quotes from people he worked with ({ quote, name, role, link }), real ones only.
-  about: { imageBase64: "", paragraph: "", recommendations: [] },
+  about: {
+    imageBase64: "",
+    paragraph:
+      "I'm a full stack software engineer with Y-M-D of experience, building web platforms with Vue, Nuxt, React, Python and FastAPI. I also make AI developer tools: ShadowDev turns Jira tickets into tested pull requests, and SQLiteMCP Studio and mssql-mcp give AI assistants controlled access to databases.",
+    recommendations: [],
+  },
   experience: experienceData,
   education: educationData,
   skills: skillsData,
@@ -42,6 +47,7 @@ export function withDefaults(stored = {}) {
     if (!Array.isArray(value)) merged[key] = { ...value, ...stored[key] };
     else if (stored[key]) merged[key] = stored[key].map((item) => ({ ...value.find(({ title }) => title && title === item.title), ...item }));
   }
+  merged.about.paragraph ||= siteContent.about.paragraph; // saved empty: the built-in one
   return merged;
 }
 

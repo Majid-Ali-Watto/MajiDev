@@ -5,7 +5,7 @@ export const navLinks = [
 		path: "/"
 	},
 	{
-		pathTitle: "Experience",
+		pathTitle: "Experience & Education",
 		path: "/experience"
 	},
 	{

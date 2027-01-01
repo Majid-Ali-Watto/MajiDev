@@ -199,19 +199,12 @@ export default function PrintResume({ resume = {} }) {
   const projects = resume.projects?.length ? ticked(allProjects, resume.projects, "title") : allProjects.filter((proj) => proj.includeInResume);
   // Content is rendered as text, never as HTML, so nothing saved in /admin can inject markup into the resume.
   // The first "Y-M-D" becomes the total experience, in bold.
-  const text = resume.summary || about;
-  const [before, after] = text ? text.split(/Y-M-D(.*)/s) : [];
-  const summary = text ? (
+  const [before, after] = (resume.summary || about).split(/Y-M-D(.*)/s);
+  const summary = (
     <>
       {before}
       {after !== undefined && <b>({totalExp})</b>}
       {after}
-    </>
-  ) : (
-    <>
-      Full Stack Software Engineer with <b>({totalExp})</b> of experience specializing in <b>Vue, React, Node.js, and Express</b>. Proficient in building
-      scalable <b>micro front-end architectures</b>, modernizing legacy systems, and delivering efficient, user-focused solutions. Skilled in optimizing
-      performance and developing reusable components for seamless software delivery.
     </>
   );
 

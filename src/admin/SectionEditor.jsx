@@ -22,10 +22,23 @@ export default function SectionEditor({ section, saved, isBuiltIn, useBuiltIn: s
 
   useEffect(() => onDirtyChange(section.key, dirty), [section.key, dirty, onDirtyChange]);
 
-  // Ticking "Use default" shows the built-in value in the field (About has none, so it empties); unticking leaves it there to edit.
+  // Ticking "Use default" shows the built-in value. Your own one is kept in this browser, also after saving, and unticking
+  // brings it back (or leaves the built-in one there to edit).
   const toggleDefault = (field, checked) => {
+    const key = `admin-own:${section.key}.${field.name}`;
+    const builtIn = siteContent[section.key][field.name];
+    let next = value[field.name];
+    try {
+      if (!checked) next = JSON.parse(localStorage.getItem(key)) ?? next;
+      else if (next && !same(next, builtIn)) {
+        localStorage.setItem(key, JSON.stringify(next));
+        toast({ title: "Your own version is kept in this browser", description: 'Untick "Use default" to bring it back.', status: "info", isClosable: true });
+      }
+    } catch {
+      /* storage full or unavailable: Discard still brings the saved one back */
+    }
     setDefaults(checked ? [...defaults, field.name] : defaults.filter((name) => name !== field.name));
-    if (checked) setValue({ ...value, [field.name]: siteContent[section.key][field.name] });
+    setValue({ ...value, [field.name]: checked ? builtIn : next });
   };
 
   // Replaces the list in the editor only; Save publishes it, Discard brings the saved one back

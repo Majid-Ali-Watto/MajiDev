@@ -95,7 +95,7 @@ function App() {
       fallback: IntroSkeleton,
       element: <MyIntro Contact={Contact} />,
     },
-    { path: "/experience", title: "Experience", sections: ["experience", "skills", "education"], fallback: TimelineSkeleton, element: <Experience /> },
+    { path: "/experience", title: "Experience & Education", sections: ["experience", "skills", "education"], fallback: TimelineSkeleton, element: <Experience /> },
     { path: "/skills", title: "Skills", sections: ["skills"], fallback: SkillsSkeleton, element: <Skills /> },
     { path: "/services", title: "Services", sections: ["services", "skills"], fallback: FeatureCardsSkeleton, element: <Services /> },
     { path: "/projects", title: "Projects", sections: ["projects", "packages"], fallback: CardGridSkeleton, element: <Projects /> },

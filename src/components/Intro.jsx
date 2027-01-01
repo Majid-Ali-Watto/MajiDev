@@ -28,8 +28,6 @@ import useContent from "../hooks/useContent";
 import { FaMapMarkerAlt, FaCode } from "react-icons/fa";
 
 const FALLBACK_IMAGE = "/majid2.webp";
-const DEFAULT_ABOUT =
-  "I'm a full stack software engineer with Y-M-D of experience, building web platforms with Vue, Nuxt, React, Python and FastAPI. I also make AI developer tools: ShadowDev turns Jira tickets into tested pull requests, and SQLiteMCP Studio and mssql-mcp give AI assistants controlled access to databases.";
 
 // "4Y 1M" → "4 years and 1 month"
 const inWords = (total) =>
@@ -140,7 +138,7 @@ export default function MyIntro({
   const { devName } = useContent("settings");
   const { experience } = useContent("stats"); // job dates only, for the total
   const { paragraph: about } = useContent("about");
-  const aboutText = (about || DEFAULT_ABOUT).replace("Y-M-D", inWords(getTotalExperince(experience)));
+  const aboutText = about.replace("Y-M-D", inWords(getTotalExperince(experience)));
 
   return (
     <>

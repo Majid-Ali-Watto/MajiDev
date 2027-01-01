@@ -86,7 +86,7 @@ export const sections = [
         image: { size: 800, mime: "image/webp" },
         hint: "Cropped to a square and resized in your browser. Remove it to fall back to the built-in photo.",
       },
-      area("paragraph", "About paragraph", { rows: 8, hint: 'Use "Y-M-D" where the total experience should be inserted. Leave empty for the built-in text.' }),
+      area("paragraph", "About paragraph", { rows: 8, required: true, hint: 'Use "Y-M-D" where the total experience should be inserted.' }),
       {
         type: "list",
         name: "recommendations",
