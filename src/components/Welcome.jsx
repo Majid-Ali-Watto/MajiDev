@@ -23,7 +23,7 @@ export default function Welcome() {
 			flexDirection="column"
 			alignItems="center"
 			justifyContent="center"
-			bg="#121315"
+			bg="chakra-body-bg"
 			zIndex={9999}
 		>
 			{/* Terminal window */}

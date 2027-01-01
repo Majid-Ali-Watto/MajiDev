@@ -159,7 +159,8 @@ MajiDev/
    lazy-loaded and shows its skeleton from `src/skeletons/` while loading. Route changes animate with Framer Motion.
 2. **Content:** each section has built-in defaults in `src/data/`. At runtime `useContent(key)` reads the Firestore
    document `{key}/content` over REST and, if present, uses it instead. Hidden items (`visible: false`) and unsafe
-   links are filtered out in `siteContent.js` before any page sees them.
+   links are filtered out in `siteContent.js` before any page sees them. Each build also puts the published content in
+   `index.html` (`vite.config.js`), so a first visit shows that copy at once and then refreshes it from Firestore.
 3. **Admin:** `/admin` is a content portal behind password + authenticator code. Saving writes to Firestore, so the
    live site updates without a redeploy.
 4. **Resume:** the Resume contact button lets visitors pick a resume version, rendered from the same content and

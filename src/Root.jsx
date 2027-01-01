@@ -13,6 +13,10 @@ const App = lazyWithReload(() => import("./App.jsx"));
 const AdminPage = lazyWithReload(() => import("./admin/AdminPage.jsx"));
 const SiteSettings = lazyWithReload(() => import("./ui/SiteSettings.jsx"));
 
+// Loads the site's code before the first render (main.jsx). Otherwise the loading screen shows, which React then keeps up for
+// half a second even when the code is already there.
+Root.preload = () => (window.location.pathname.startsWith("/admin") ? undefined : App.preload());
+
 // Providers and the top-level routes: /admin, and every other path to the portfolio (App owns those routes)
 export default function Root() {
 	return (

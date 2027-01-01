@@ -8,7 +8,7 @@ export const settings = {
   // Logo text in the header
   brandName: "<Majid />",
   // Theme for visitors who haven't used the toggle: "dark" | "light"
-  defaultTheme: "dark",
+  defaultTheme: "light",
   // Data URL of a custom favicon; empty keeps the static one from /public
   favicon: "",
 };

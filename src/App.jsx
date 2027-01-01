@@ -6,6 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import Helmet_SEO from "./ui/Helmet";
 import PropTypes from "prop-types";
 import { loadContent } from "./hooks/useContent";
+import Contact from "./components/Contact"; // these three are small and on the first screen: loading them apart only delays it
+import Header from "./components/Header";
+import MyIntro from "./components/Intro";
 import PageNav from "./components/PageNav";
 import RouteProgressBar from "./ui/RouteProgressBar";
 import usePageMotion from "./hooks/usePageMotion";
@@ -28,10 +31,7 @@ import {
 
 // Lazy-loaded components
 // const About = lazyWithReload(() => import("./components/About"));
-const Contact = lazyWithReload(() => import("./components/Contact"));
 const ContactPage = lazyWithReload(() => import("./components/ContactPage"));
-const Header = lazyWithReload(() => import("./components/Header"));
-const MyIntro = lazyWithReload(() => import("./components/Intro"));
 const Projects = lazyWithReload(() => import("./components/Projects"));
 const Services = lazyWithReload(() => import("./components/Services"));
 const Company = lazyWithReload(() => import("./components/Company"));
