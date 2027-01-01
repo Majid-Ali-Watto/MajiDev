@@ -1,52 +1,22 @@
-import {
-  Accordion,
-  AccordionItem,
-  AccordionButton,
-  AccordionPanel,
-  AccordionIcon,
-  useBreakpointValue,
-} from "@chakra-ui/react";
+import { Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Box, Text } from "@chakra-ui/react";
 import PropTypes from "prop-types";
 
 export default function MyAccordion({ title, about, defaultOpen = false, children }) {
-  const fontSize = useBreakpointValue({
-    base: "sm",
-    md: "md",
-  });
-
-  const paddingY = useBreakpointValue({
-    base: 1.5,
-    md: 2,
-  });
-
   return (
     <Accordion allowMultiple defaultIndex={defaultOpen ? [0] : []} width="100%">
       <AccordionItem border="none">
-        <span>
-          <AccordionButton px={0} py={paddingY}>
-            <AccordionIcon
-              fontSize={useBreakpointValue({ base: "lg", md: "xl" })}
-            />
-            <div
-              style={{
-                fontSize: fontSize,
-                textAlign: "left",
-                marginLeft: "0.5rem",
-              }}
-            >
-              <span style={{ fontWeight: "600" }}>{title}</span>
-              {about ? <span>: {about}</span> : null}
-            </div>
-          </AccordionButton>
-        </span>
-
-        <AccordionPanel
-          ml={5}
-          pb={4}
-          fontSize={fontSize - 10}
-          px={0}
-          lineHeight="1.65"
-        >
+        <AccordionButton px={0} py={4} gap={4} alignItems="flex-start" _hover={{ bg: "transparent", color: "teal.500", _dark: { color: "teal.300" } }}>
+          <Box flex={1} minW={0} textAlign="left">
+            <Text fontWeight="600">{title}</Text>
+            {about && (
+              <Text mt={1} fontSize="sm" maxW="90ch" color="chakra-body-text" opacity={0.75}>
+                {about}
+              </Text>
+            )}
+          </Box>
+          <AccordionIcon mt={0.5} />
+        </AccordionButton>
+        <AccordionPanel px={0} pt={0} pb={4}>
           {children}
         </AccordionPanel>
       </AccordionItem>

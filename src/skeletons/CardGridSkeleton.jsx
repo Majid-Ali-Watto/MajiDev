@@ -1,14 +1,14 @@
 import { Box, Grid, HStack, Skeleton, SkeletonText, Stack } from "@chakra-ui/react";
 import SectionHeadingSkeleton from "./SectionHeadingSkeleton";
 
-// Mirrors ui/CardsList (Services, Projects, Blogs, Packages)
+// Mirrors ui/CardsList (Projects)
 const CardGridSkeleton = (
   <Box>
     {SectionHeadingSkeleton}
     <Grid templateColumns={{ base: "repeat(1, 1fr)", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={[3, 4, 6]} mt={[3, 6]}>
       {[1, 2, 3].map((i) => (
-        <Box key={i} borderRadius="xl" borderWidth="1px" overflow="hidden">
-          <Skeleton height="13rem" />
+        <Box key={i} borderRadius="xl" bg="card" overflow="hidden">
+          <Skeleton aspectRatio="16 / 9" />
           <Stack p={5} spacing={3}>
             <Skeleton height="1.4rem" width="65%" />
             <HStack spacing={1.5}>

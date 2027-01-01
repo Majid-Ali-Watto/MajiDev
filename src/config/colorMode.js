@@ -1,3 +1,6 @@
+import { settings } from "../data/settings";
+import { publishedContent } from "./publishedContent";
+
 // Chakra's own key, so visitors who already picked a theme keep it.
 const CHOICE_KEY = "chakra-ui-color-mode";
 // Last default fetched from Firestore, so the next visit paints in it immediately.
@@ -18,7 +21,7 @@ const write = (key, value) => {
   }
 };
 
-export const getCachedDefaultTheme = () => (read(DEFAULT_KEY) === "light" ? "light" : "dark");
+export const getCachedDefaultTheme = () => read(DEFAULT_KEY) ?? publishedContent.settings?.value?.defaultTheme ?? settings.defaultTheme;
 export const cacheDefaultTheme = (theme) => write(DEFAULT_KEY, theme);
 export const hasChosenColorMode = () => read(CHOICE_KEY) !== null;
 export const saveChosenColorMode = (mode) => write(CHOICE_KEY, mode);

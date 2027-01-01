@@ -5,3 +5,6 @@ export default function parseDate(value) {
   const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value ?? "");
   return day ? new Date(Number(day[1]), Number(day[2]) - 1, Number(day[3])) : new Date(value);
 }
+
+// "2022-10-24" → "Oct 2022"; a job's "Present" stays as it is
+export const monthYear = (date) => (date === "Present" ? date : parseDate(date).toLocaleDateString("en", { month: "short", year: "numeric" }));

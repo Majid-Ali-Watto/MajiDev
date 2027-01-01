@@ -4,7 +4,6 @@ export const skillsData = [
   {
     label: "Front-End",
     icon: "FaDesktop",
-    colorScheme: "teal",
     items: [
       { label: "React.js", icon: "FaReact" },
       { label: "Vue.js", icon: "FaVuejs" },
@@ -14,10 +13,10 @@ export const skillsData = [
       { label: "HTML5", icon: "FaHtml5" },
       { label: "Tailwind CSS", icon: "SiTailwindcss" },
       { label: "Redux Toolkit", icon: "SiRedux" },
-      { label: "Zustand", icon: "FaDatabase" },
-      { label: "Pinia", icon: "FaDatabase" },
-      { label: "Vuex", icon: "FaDatabase" },
-      { label: "Micro Frontend", icon: "SiMicrostrategy" },
+      { label: "Zustand", icon: "FaBoxes" },
+      { label: "Pinia", icon: "FaBoxes" },
+      { label: "Vuex", icon: "FaVuejs" },
+      { label: "Micro Frontend", icon: "FaThLarge" },
       { label: "Next.js", icon: "SiNextdotjs" },
       { label: "Nuxt", icon: "SiNuxtdotjs" },
       { label: "Electron.js", icon: "SiElectron" },
@@ -28,30 +27,40 @@ export const skillsData = [
     ],
   },
   {
+    label: "AI & LLMs",
+    icon: "FaBrain",
+    items: [
+      { label: "Claude Code", icon: "FaTerminal" },
+      { label: "Claude API", icon: "FaCode" },
+      { label: "MCP Servers", icon: "FaPlug" },
+      { label: "AI Agents", icon: "FaRobot" },
+      { label: "RAG", icon: "FaSearch" },
+      { label: "LLM Evals", icon: "FaClipboardCheck" },
+    ],
+  },
+  {
     label: "Back-End",
     icon: "FaServer",
-    colorScheme: "purple",
     items: [
       { label: "Node.js", icon: "FaNodeJs" },
       { label: "Express.js", icon: "SiExpress" },
       { label: "Python", icon: "SiPython" },
       { label: "FastAPI", icon: "SiFastapi" },
       { label: "gRPC", icon: "FaServer" },
-      { label: "Micro Services", icon: "SiMicrostrategy" },
+      { label: "Micro Services", icon: "FaCubes" },
       { label: "JWT Auth", icon: "SiJsonwebtokens" },
     ],
   },
   {
-    label: "DataBase",
+    label: "Databases",
     icon: "FaDatabase",
-    colorScheme: "blue",
     items: [
       { label: "PostgreSQL", icon: "SiPostgresql" },
       { label: "MySQL", icon: "SiMysql" },
       { label: "MSSQL", icon: "SiMicrosoftsqlserver" },
       { label: "MongoDB", icon: "SiMongodb" },
       { label: "Elasticsearch", icon: "SiElasticsearch" },
-      { label: "SQLAlchemy", icon: "SiSqlalchemy" },
+      { label: "SQLAlchemy", icon: "FaDatabase" },
       { label: "Firebase", icon: "SiFirebase" },
       { label: "Supabase", icon: "SiSupabase" },
       { label: "Cloudinary", icon: "FaCloud" },
@@ -60,7 +69,6 @@ export const skillsData = [
   {
     label: "Infra & DevOps",
     icon: "FaLayerGroup",
-    colorScheme: "orange",
     items: [
       { label: "Docker", icon: "SiDocker" },
       { label: "Redis", icon: "SiRedis" },
@@ -68,7 +76,7 @@ export const skillsData = [
       { label: "Kong API Gateway", icon: "SiKong" },
       { label: "Prometheus", icon: "SiPrometheus" },
       { label: "Grafana", icon: "SiGrafana" },
-      { label: "ELK Stack", icon: "SiElasticsearch" },
+      { label: "ELK Stack", icon: "SiElasticstack" },
       { label: "GitHub Actions", icon: "SiGithubactions" },
       { label: "Azure DevOps", icon: "SiAzuredevops" },
     ],
@@ -76,7 +84,6 @@ export const skillsData = [
   {
     label: "Version Control",
     icon: "FaCodeBranch",
-    colorScheme: "green",
     items: [
       { label: "Git", icon: "SiGit" },
       { label: "GitHub", icon: "SiGithub" },

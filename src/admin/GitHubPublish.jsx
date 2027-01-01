@@ -1,32 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
-import { Alert, AlertDescription, AlertIcon, Avatar, Badge, Box, Button, ButtonGroup, Code, Divider, Flex, HStack, Heading, Icon, Link, Skeleton, Stack, Text, useColorMode } from "@chakra-ui/react";
+import { Alert, AlertDescription, AlertIcon, Avatar, Badge, Box, Button, ButtonGroup, Code, Flex, HStack, Heading, Icon, Link, Skeleton, Stack, Text, useColorMode } from "@chakra-ui/react";
 import { FaBuilding, FaGithub, FaLink, FaMapMarkerAlt } from "react-icons/fa";
-import { auth } from "../config/firebaseApp";
+import { callBackend } from "./backend";
 import { buildProfile, buildReadme } from "./githubReadme";
 import { siteUrl } from "../data/generic-data";
-
-// The majidev-backend service (its own repository, deployed on Vercel), e.g. https://majidev-backend.vercel.app
-const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
-
-// FastAPI errors: `detail` is a message, or a list of validation errors
-function errorMessage(body, status) {
-  if (typeof body?.detail === "string") return body.detail;
-  if (Array.isArray(body?.detail)) return body.detail.map((error) => `${error.loc?.at(-1)}: ${error.msg}`).join("; ");
-  return `Request failed (${status})`;
-}
-
-async function publish(payload) {
-  const token = await auth.currentUser.getIdToken();
-  const response = await fetch(`${API_URL}/github/publish`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify(payload),
-  });
-  const body = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(errorMessage(body, response.status));
-  return body;
-}
+import { API_URL } from "../config/apiUrl";
 
 const RESULT_LABELS = { readme: "Profile README", profile: "Profile details" };
 
@@ -75,7 +54,6 @@ function ReadmePreview({ markdown }) {
       srcDoc={previewDocument(html, colorMode)}
       w="100%"
       h="28rem"
-      borderWidth="1px"
       borderRadius="lg"
     />
   );
@@ -108,9 +86,9 @@ function ProfileCard({ profile }) {
   const bioLength = profile.bio?.length ?? 0;
 
   return (
-    <Box borderWidth="1px" borderRadius="xl" p={{ base: 4, md: 5 }} bg="chakra-body-bg" maxW="30rem">
+    <Box layerStyle="card" p={{ base: 4, md: 5 }} maxW="30rem">
       <HStack spacing={4} align="center" mb={3}>
-        <Avatar name={profile.name} size="lg" bgGradient="linear(to-br, teal.400, purple.500)" color="white" />
+        <Avatar name={profile.name} size="lg" bg="teal.500" color="white" />
         <Box minW={0}>
           <Text fontSize="xl" fontWeight="700" lineHeight="1.2" noOfLines={1}>
             {profile.name}
@@ -162,7 +140,7 @@ export default function GitHubPublish({ content }) {
     setError("");
     setResult(null);
     try {
-      setResult(await publish({ ...(github.updateReadme && { readme }), ...(github.updateProfile && { profile }) }));
+      setResult(await callBackend("/github/publish", { ...(github.updateReadme && { readme }), ...(github.updateProfile && { profile }) }));
     } catch (err) {
       setError(err.message === "Failed to fetch" ? `Could not reach the backend at ${API_URL}` : err.message);
     } finally {
@@ -171,8 +149,7 @@ export default function GitHubPublish({ content }) {
   };
 
   return (
-    <Box mt={8}>
-      <Divider mb={6} />
+    <Box mt={12}>
       <Heading as="h3" size="md" mb={1}>
         Publish to GitHub
       </Heading>
@@ -196,12 +173,12 @@ export default function GitHubPublish({ content }) {
               <Text fontSize="sm" fontWeight="600">
                 README.md
               </Text>
-              <ButtonGroup size="xs" isAttached variant="outline" role="group" aria-label="README view">
+              <ButtonGroup size="xs" spacing={1} role="group" aria-label="README view">
                 {[
                   ["preview", "Preview"],
                   ["markdown", "Markdown"],
                 ].map(([view, label]) => (
-                  <Button key={view} onClick={() => setReadmeView(view)} isActive={readmeView === view} aria-pressed={readmeView === view} colorScheme={readmeView === view ? "teal" : "gray"}>
+                  <Button key={view} borderRadius="full" px={3} onClick={() => setReadmeView(view)} aria-pressed={readmeView === view} colorScheme={readmeView === view ? "teal" : "gray"}>
                     {label}
                   </Button>
                 ))}
@@ -210,7 +187,7 @@ export default function GitHubPublish({ content }) {
             {readmeView === "preview" ? (
               <ReadmePreview markdown={readme} />
             ) : (
-              <Box as="pre" fontSize="xs" whiteSpace="pre-wrap" wordBreak="break-word" h="28rem" overflowY="auto" p={3} borderWidth="1px" borderRadius="lg" bg="blackAlpha.50" _dark={{ bg: "whiteAlpha.50" }}>
+              <Box as="pre" fontSize="xs" whiteSpace="pre-wrap" wordBreak="break-word" h="28rem" overflowY="auto" p={3} borderRadius="lg" bg="card">
                 {readme}
               </Box>
             )}

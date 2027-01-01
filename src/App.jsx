@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { Stack, IconButton } from "@chakra-ui/react";
 import { FaArrowUp } from "react-icons/fa";
 import { Routes, Route, Navigate, matchPath, useLocation } from "react-router-dom";
@@ -6,37 +6,41 @@ import { AnimatePresence, motion } from "framer-motion";
 import Helmet_SEO from "./ui/Helmet";
 import PropTypes from "prop-types";
 import { loadContent } from "./hooks/useContent";
+import Contact from "./components/Contact"; // these three are small and on the first screen: loading them apart only delays it
+import Header from "./components/Header";
+import MyIntro from "./components/Intro";
 import PageNav from "./components/PageNav";
 import RouteProgressBar from "./ui/RouteProgressBar";
 import usePageMotion from "./hooks/usePageMotion";
 import ResumePicker from "./components/ResumePicker";
+import { API_URL } from "./config/apiUrl";
+import lazyWithReload from "./utils/lazyWithReload";
 import { ResumePickerContext } from "./hooks/useResumePicker";
 import {
   HeaderSkeleton,
   IntroSkeleton,
   TimelineSkeleton,
+  ProjectDetailsSkeleton,
   SkillsSkeleton,
   CardGridSkeleton,
+  FeatureCardsSkeleton,
   FooterSkeleton,
   CompanySkeleton,
   ContactSkeleton,
 } from "./skeletons";
 
 // Lazy-loaded components
-// const About = lazy(() => import("./components/About"));
-const Contact = lazy(() => import("./components/Contact"));
-const ContactPage = lazy(() => import("./components/ContactPage"));
-const Header = lazy(() => import("./components/Header"));
-const MyIntro = lazy(() => import("./components/Intro"));
-const Projects = lazy(() => import("./components/Projects"));
-const Services = lazy(() => import("./components/Services"));
-const Company = lazy(() => import("./components/Company"));
-const Packages = lazy(() => import("./components/Packages"));
-const Blogs = lazy(() => import("./components/Blogs"));
-const Education = lazy(() => import("./components/Education"));
-const Footer = lazy(() => import("./components/Footer"));
-const Skills = lazy(() => import("./components/Skills"));
-const Experience = lazy(() => import("./components/Experience"));
+// const About = lazyWithReload(() => import("./components/About"));
+const ContactPage = lazyWithReload(() => import("./components/ContactPage"));
+const Projects = lazyWithReload(() => import("./components/Projects"));
+const Services = lazyWithReload(() => import("./components/Services"));
+const Company = lazyWithReload(() => import("./components/Company"));
+const ProjectDetails = lazyWithReload(() => import("./components/ProjectDetails"));
+const Blogs = lazyWithReload(() => import("./components/Blogs"));
+const Footer = lazyWithReload(() => import("./components/Footer"));
+const Skills = lazyWithReload(() => import("./components/Skills"));
+const Experience = lazyWithReload(() => import("./components/Experience"));
+const ChatBot = lazyWithReload(() => import("./components/ChatBot"));
 
 // Content fades in where its skeleton was (or with the page, when it was already loaded)
 function Reveal({ children }) {
@@ -48,14 +52,13 @@ function Reveal({ children }) {
 }
 Reveal.propTypes = { children: PropTypes.node.isRequired };
 
-function HOC({ children, style, alt, page, fallback = CardGridSkeleton }) {
-  const className = [page && "page", alt && "section-alt"].filter(Boolean).join(" ");
+function HOC({ children, style, page, fallback = CardGridSkeleton }) {
   const pageMotion = usePageMotion();
-  const Shell = page ? motion.div : "div";
+  const Shell = page ? motion.main : "div";
   return (
     // The section shell stays mounted while its content loads, so the skeleton fills the same card the content will.
     // A page's shell carries the route transition, so the page animates in first and then shows its skeleton if needed.
-    <Shell style={style} className={className} {...(page && pageMotion)}>
+    <Shell style={style} className={page ? "page" : undefined} {...(page && pageMotion)}>
       <Suspense fallback={fallback}>
         <Reveal>{children}</Reveal>
       </Suspense>
@@ -65,7 +68,6 @@ function HOC({ children, style, alt, page, fallback = CardGridSkeleton }) {
 HOC.propTypes = {
   children: PropTypes.node.isRequired,
   style: PropTypes.object,
-  alt: PropTypes.bool,
   page: PropTypes.bool,
   fallback: PropTypes.node,
 };
@@ -93,21 +95,20 @@ function App() {
       fallback: IntroSkeleton,
       element: <MyIntro Contact={Contact} />,
     },
-    { path: "/experience", title: "Experience", sections: ["experience"], fallback: TimelineSkeleton, element: <Experience /> },
+    { path: "/experience", title: "Experience & Education", sections: ["experience", "skills", "education"], fallback: TimelineSkeleton, element: <Experience /> },
     { path: "/skills", title: "Skills", sections: ["skills"], fallback: SkillsSkeleton, element: <Skills /> },
-    { path: "/services", title: "Services", sections: ["services"], fallback: CardGridSkeleton, element: <Services /> },
+    { path: "/services", title: "Services", sections: ["services", "skills"], fallback: FeatureCardsSkeleton, element: <Services /> },
+    { path: "/projects", title: "Projects", sections: ["projects", "packages"], fallback: CardGridSkeleton, element: <Projects /> },
+    { path: "/projects/:slug", title: "Projects", sections: ["projects"], fallback: ProjectDetailsSkeleton, element: <ProjectDetails /> },
+    { path: "/blogs", title: "Blogs", sections: ["blogs"], fallback: FeatureCardsSkeleton, element: <Blogs /> },
     { path: "/venture", title: "Venture", sections: ["company"], fallback: CompanySkeleton, element: <Company /> },
-    { path: "/projects", title: "Projects", sections: ["projects"], fallback: CardGridSkeleton, element: <Projects /> },
-    { path: "/blogs", title: "Blogs", sections: ["blogs"], fallback: CardGridSkeleton, element: <Blogs /> },
-    { path: "/packages", title: "Packages", sections: ["packages"], fallback: CardGridSkeleton, element: <Packages /> },
-    { path: "/education", title: "Education", sections: ["education"], fallback: TimelineSkeleton, element: <Education /> },
     { path: "/contact", title: "Contact", sections: ["contacts"], fallback: ContactSkeleton, element: <ContactPage /> },
   ];
 
   // Start every request this page needs at once, alongside its code download, instead of one after another as components
-  // suspend. Requests are shared and made once, so repeating this on every render is free. `settings` is the layout's.
+  // suspend. Requests are shared and made once, so repeating this on every render is free. `settings` and `contacts` are the layout's.
   const page = pages.find(({ path }) => matchPath(path, pathname));
-  loadContent(["settings", ...(page?.sections ?? [])]);
+  loadContent(["settings", "contacts", ...(page?.sections ?? [])]);
 
   return (
     <ResumePickerContext.Provider value={openResumePicker}>
@@ -131,7 +132,7 @@ function App() {
                 path={path}
                 element={
                   <>
-                    <HOC page alt={path !== "/"} fallback={fallback}>
+                    <HOC page fallback={fallback}>
                       <Helmet_SEO heading={title} />
                       {element}
                     </HOC>
@@ -140,6 +141,9 @@ function App() {
                 }
               />
             ))}
+            {/* Pages that became part of another one; netlify.toml redirects them too */}
+            <Route path="/education" element={<Navigate to="/experience#education" replace />} />
+            <Route path="/packages" element={<Navigate to="/projects#packages" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AnimatePresence>
@@ -163,6 +167,12 @@ function App() {
           shadow="lg"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         />
+      )}
+
+      {API_URL && (
+        <Suspense fallback={null}>
+          <ChatBot />
+        </Suspense>
       )}
 
       <ResumePicker isOpen={resumePickerOpen} onClose={() => setResumePickerOpen(false)} />

@@ -1,6 +1,6 @@
 import useContent from "./useContent";
 import useResumePicker from "./useResumePicker";
-import { contactIcons, FallbackContactIcon } from "../data/contactIcons";
+import { contactColors, contactIcons, FallbackContactIcon } from "../data/contactIcons";
 
 // Readable destination for a contact link: the address, number, or site it opens
 function describe(href) {
@@ -21,13 +21,14 @@ export default function useContactLinks() {
   const openResumePicker = useResumePicker();
   return useContent("contacts")
     .filter(({ action, href }) => action === "printResume" || href)
-    .map(({ title, href, action, color, icon }) => {
+    .map(({ title, href, action, icon }) => {
       const isResume = action === "printResume";
       return {
         title,
         href,
-        color: color || undefined,
+        isResume,
         Icon: contactIcons[icon] ?? FallbackContactIcon,
+        color: [contactColors[icon] ?? ["teal.500", "teal.300"]].flat(),
         detail: isResume ? "Choose a version to download" : describe(href),
         linkProps: isResume
           ? { as: "button", type: "button", onClick: openResumePicker }

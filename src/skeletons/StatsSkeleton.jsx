@@ -1,22 +1,16 @@
-import { SimpleGrid, Skeleton, SkeletonCircle, VStack } from "@chakra-ui/react";
+import { Box, Flex, SimpleGrid, Skeleton } from "@chakra-ui/react";
 
 // Mirrors components/Stats
 const StatsSkeleton = (
-  <SimpleGrid columns={[2, 2, 4]} spacing={[3, 6, 8]} py={[4, 8]} px={[1, 4]}>
+  <SimpleGrid columns={{ base: 2, lg: 4 }} spacing={[3, 4, 6]}>
     {[1, 2, 3, 4].map((i) => (
-      <VStack
-        key={i}
-        spacing={2}
-        p={[3, 5]}
-        borderRadius="xl"
-        border="1px solid"
-        borderColor="teal.200"
-        _dark={{ borderColor: "teal.700" }}
-      >
-        <SkeletonCircle boxSize={[9, 11]} />
-        <Skeleton height={["1.75rem", "2rem", "2.25rem"]} width="50%" />
-        <Skeleton height="14px" width="65%" />
-      </VStack>
+      <Flex key={i} align="center" gap={[3, 4]} p={[3, 4]} borderRadius="2xl" bg="card">
+        <Skeleton boxSize={[9, 12]} flexShrink={0} borderRadius="xl" />
+        <Box flex={1}>
+          <Skeleton height={["1.25rem", "1.6rem"]} width="50%" />
+          <Skeleton mt={2} height="12px" width="75%" />
+        </Box>
+      </Flex>
     ))}
   </SimpleGrid>
 );

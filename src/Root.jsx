@@ -1,19 +1,21 @@
-import { Suspense, lazy } from "react";
-import { ChakraProvider, ColorModeScript, extendTheme } from "@chakra-ui/react";
+import { Suspense } from "react";
+import { ChakraProvider, ColorModeScript } from "@chakra-ui/react";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Welcome from "./components/Welcome.jsx";
-import { colorModeManager, getCachedDefaultTheme } from "./config/colorMode.js";
+import { colorModeManager } from "./config/colorMode.js";
+import theme from "./config/theme.js";
 import ErrorBoundary from "./ui/ErrorBoundary.jsx";
 import ThemeToggleButton from "./ui/ThemeToggleButton.jsx";
+import lazyWithReload from "./utils/lazyWithReload.js";
 
-const theme = extendTheme({
-	config: { initialColorMode: getCachedDefaultTheme(), useSystemColorMode: false },
-});
+const App = lazyWithReload(() => import("./App.jsx"));
+const AdminPage = lazyWithReload(() => import("./admin/AdminPage.jsx"));
+const SiteSettings = lazyWithReload(() => import("./ui/SiteSettings.jsx"));
 
-const App = lazy(() => import("./App.jsx"));
-const AdminPage = lazy(() => import("./admin/AdminPage.jsx"));
-const SiteSettings = lazy(() => import("./ui/SiteSettings.jsx"));
+// Loads the site's code before the first render (main.jsx). Otherwise the loading screen shows, which React then keeps up for
+// half a second even when the code is already there.
+Root.preload = () => (window.location.pathname.startsWith("/admin") ? undefined : App.preload());
 
 // Providers and the top-level routes: /admin, and every other path to the portfolio (App owns those routes)
 export default function Root() {

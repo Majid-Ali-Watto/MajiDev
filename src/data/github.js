@@ -9,7 +9,7 @@ export const github = {
   projects: [],
   updateProfile: true,
   name: "",
-  bio: "Full Stack Web Developer · Vue.js / Nuxt.js / React · Python / FastAPI microservices · Kafka · Docker",
+  bio: "Full Stack Software Engineer · Vue / Nuxt / React · Python / FastAPI · AI tools & MCP servers · Docker",
   company: "@AZM Development",
   location: devLocation,
   blog: "https://majidev.netlify.app",
