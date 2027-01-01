@@ -9,7 +9,7 @@ import {
   devGithub,
 } from "../data/generic-data";
 import { getTotalExperince, getExperienceYear } from "../utils/getExpYears";
-import toLocalDate from "../utils/toLocaleDateString";
+import { monthYear } from "../utils/parseDate";
 import {
   FaEnvelope,
   FaPhone,
@@ -173,7 +173,7 @@ const iconProps = { size: 10, color: GREEN, style: { flexShrink: 0 } };
 const ticked = (items, picked, key) => (picked?.length ? items.filter((item) => picked.includes(item[key])) : items);
 
 PrintResume.propTypes = {
-  // An item of the Résumés section (data/resumes.js); {} prints everything
+  // An item of the Resumes section (data/resumes.js); {} prints everything
   resume: PropTypes.shape({
     role: PropTypes.string,
     summary: PropTypes.string,
@@ -197,7 +197,7 @@ export default function PrintResume({ resume = {} }) {
   const skillsData = skills.map((cat) => ({ ...cat, items: ticked(cat.items, resume.skills, "label") })).filter((cat) => cat.items.length);
   const experienceData = experience.map((job) => ({ ...job, projects: ticked(job.projects, resume.experience, "name") }));
   const projects = resume.projects?.length ? ticked(allProjects, resume.projects, "title") : allProjects.filter((proj) => proj.includeInResume);
-  // Content is rendered as text, never as HTML, so nothing saved in /admin can inject markup into the résumé.
+  // Content is rendered as text, never as HTML, so nothing saved in /admin can inject markup into the resume.
   // The first "Y-M-D" becomes the total experience, in bold.
   const text = resume.summary || about;
   const [before, after] = text ? text.split(/Y-M-D(.*)/s) : [];
@@ -209,7 +209,7 @@ export default function PrintResume({ resume = {} }) {
     </>
   ) : (
     <>
-      Full Stack Web Developer with <b>({totalExp})</b> of experience specializing in <b>Vue, React, Node.js, and Express</b>. Proficient in building
+      Full Stack Software Engineer with <b>({totalExp})</b> of experience specializing in <b>Vue, React, Node.js, and Express</b>. Proficient in building
       scalable <b>micro front-end architectures</b>, modernizing legacy systems, and delivering efficient, user-focused solutions. Skilled in optimizing
       performance and developing reusable components for seamless software delivery.
     </>
@@ -257,7 +257,7 @@ export default function PrintResume({ resume = {} }) {
                 {exp.location && <span style={{ color: MUTED, fontSize: "9.5px" }}>, {exp.location}</span>}
               </span>
               <span style={c.dateRange}>
-                {toLocalDate(exp.startDate)} – {toLocalDate(exp.endDate)}&nbsp;
+                {monthYear(exp.startDate)} – {monthYear(exp.endDate)}&nbsp;
                 <strong>({getExperienceYear(exp.startDate, exp.endDate)})</strong>
               </span>
             </div>

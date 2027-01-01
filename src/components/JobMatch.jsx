@@ -21,7 +21,7 @@ function BestResume({ job }) {
     try {
       await printResume(resume);
     } catch (err) {
-      console.error("Résumé print failed:", err);
+      console.error("Resume print failed:", err);
       setHasFailed(true);
     } finally {
       setIsBusy(false);
@@ -33,15 +33,15 @@ function BestResume({ job }) {
     <Flex mt={3} gap={2} wrap="wrap">
       {resume && (
         <Button size="xs" h="auto" minH={7} py={1} whiteSpace="normal" textAlign="left" colorScheme="teal" leftIcon={<FaFileAlt />} {...open}>
-          Best résumé: {resume.title}
+          Best resume: {resume.title}
         </Button>
       )}
       <Button size="xs" h={7} variant="ghost" onClick={openPicker}>
-        {resume ? "Other versions" : "Get résumé"}
+        {resume ? "Other versions" : "Get resume"}
       </Button>
       {hasFailed && (
         <Text role="alert" fontSize="xs" color="red.400">
-          Couldn&apos;t prepare that résumé. Please try again.
+          Couldn&apos;t prepare that resume. Please try again.
         </Text>
       )}
     </Flex>
@@ -49,12 +49,12 @@ function BestResume({ job }) {
 }
 BestResume.propTypes = { job: PropTypes.string.isRequired };
 
-// Under an answer that compares a job with the portfolio: the score, and the résumé version that suits the job
+// Under an answer that compares a job with the portfolio: the score, and the resume version that suits the job
 export default function JobMatch({ answer, job }) {
   const score = matchScore(answer);
   if (!score) return null;
   return (
-    <Box w="95%" p={3} borderWidth="1px" borderRadius="xl" textAlign="left">
+    <Box w="95%" p={3} borderRadius="xl" bg="tile" textAlign="left">
       <Flex justify="space-between" align="baseline" wrap="wrap" columnGap={2} mb={2}>
         <Text fontSize="sm" fontWeight="700">
           {score.percent}% match

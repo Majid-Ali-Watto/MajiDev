@@ -17,8 +17,11 @@ function loadUploaded(id) {
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`${res.status} ${res.statusText}`))))
         .then((doc) => {
           const [head, base64] = doc.fields.data.stringValue.split(",");
+          // A blob URL belongs to this site, so one of any other type, such as HTML, must never be opened from it
+          const [, type] = head.match(/^data:(image\/(?:png|jpeg|webp));base64$/) ?? [];
+          if (!type) throw new Error("Not an image");
           const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-          return URL.createObjectURL(new Blob([bytes], { type: head.slice(5, head.indexOf(";")) }));
+          return URL.createObjectURL(new Blob([bytes], { type }));
         })
         .catch(() => {
           loaded.delete(id); // a later render may try again

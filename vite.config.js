@@ -23,10 +23,10 @@ export default defineConfig({
 				globIgnores: ["**/AdminPage-*.js", "**/marked.esm-*.js"]
 			},
 			manifest: {
-				name: "Majid Ali, Full Stack Web Developer",
-				short_name: "Majidev.",
-				description: "Portfolio of Majid Ali, Full Stack Web Developer and Senior Software Engineer (I) at AZM Development, Islamabad: Vue.js, Nuxt.js, React, Python/FastAPI, microservices and DevOps.",
-				theme_color: "#0D9488",
+				name: "Majid Ali, Full Stack Software Engineer",
+				short_name: "Majid Ali",
+				description: "Portfolio of Majid Ali, Full Stack Software Engineer and Senior Software Engineer (I) at AZM Development, Islamabad: Vue.js, Nuxt.js, React, Python/FastAPI, AI tools, MCP servers and DevOps.",
+				theme_color: "#0a66c2",
 				background_color: "#ffffff",
 				display: "standalone",
 				start_url: "/",

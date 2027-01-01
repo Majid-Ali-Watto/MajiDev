@@ -9,14 +9,13 @@ function SectionHeader({ heading, textAlign = "left" }) {
           as="h4"
           size="lg"
           textAlign={textAlign}
-          letterSpacing="wide"
           pb={[1, 2]}
         >
           {heading}
         </Heading>
         <Box
           height="3px"
-          bgGradient="linear(to-r, teal.400, purple.500)"
+          bg="teal.500"
           borderRadius="full"
         />
       </Box>

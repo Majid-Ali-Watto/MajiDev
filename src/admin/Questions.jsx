@@ -50,7 +50,7 @@ function Report() {
   };
 
   return (
-    <Box p={4} borderWidth="1px" borderRadius="xl">
+    <Box p={4} layerStyle="card">
       <Flex gap={3} align="center" justify="space-between" wrap="wrap">
         <Box flex="1" minW="12rem">
           <Text fontSize="sm" fontWeight="700" textAlign="left">What to add to the portfolio</Text>
@@ -69,7 +69,7 @@ function Report() {
       )}
       {report && (
         <Box mt={3} fontSize="xs" lineHeight="1.6">
-          {report.questions ? <Answer text={report.text} /> : "Nothing is missing: every question got an answer, and none a thumbs down."}
+          {report.questions ? <Answer text={report.text} plainLinks /> : "Nothing is missing: every question got an answer, and none a thumbs down."}
         </Box>
       )}
     </Box>
@@ -80,7 +80,7 @@ function Question({ question, answer, answered, good, askedAt, onDelete }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   return (
-    <Flex gap={3} p={4} borderWidth="1px" borderRadius="xl" align="flex-start">
+    <Flex gap={3} p={4} layerStyle="card" align="flex-start">
       <Box flex="1" minW={0}>
         <Text fontSize="sm" textAlign="left" whiteSpace="pre-wrap" overflowWrap="anywhere">
           {question}
@@ -107,8 +107,8 @@ function Question({ question, answer, answered, good, askedAt, onDelete }) {
           )}
         </Flex>
         {isOpen && (
-          <Box mt={3} pt={3} borderTopWidth="1px" fontSize="xs" lineHeight="1.6" overflowWrap="anywhere">
-            <Answer text={answer} />
+          <Box mt={3} p={3} borderRadius="lg" bg="tile" fontSize="xs" lineHeight="1.6" overflowWrap="anywhere">
+            <Answer text={answer} plainLinks />
           </Box>
         )}
       </Box>
@@ -156,9 +156,9 @@ export default function Questions() {
         </Text>
       </Box>
       {API_URL && <Report />}
-      <ButtonGroup size="xs" isAttached variant="outline">
+      <ButtonGroup size="xs" spacing={1}>
         {Object.keys(FILTERS).map((name) => (
-          <Button key={name} isActive={filter === name} onClick={() => setFilter(name)}>
+          <Button key={name} borderRadius="full" px={3} colorScheme={filter === name ? "teal" : "gray"} aria-pressed={filter === name} onClick={() => setFilter(name)}>
             {name}
           </Button>
         ))}

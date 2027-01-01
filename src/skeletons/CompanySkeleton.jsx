@@ -1,26 +1,40 @@
-import { Box, HStack, Skeleton, SkeletonText, Stack } from "@chakra-ui/react";
+import { Box, Flex, HStack, SimpleGrid, Skeleton, SkeletonText, Stack } from "@chakra-ui/react";
 import SectionHeadingSkeleton from "./SectionHeadingSkeleton";
 
-// Mirrors components/Company: one featured card
+// Mirrors components/Company: the introduction beside the website's screenshot, then the service cards
 const CompanySkeleton = (
   <Box>
     {SectionHeadingSkeleton}
-    <Box borderRadius="xl" borderWidth="1px" borderTopWidth="3px" borderTopColor="purple.400" p={[4, 6]}>
-      <Stack spacing={3}>
-        <HStack spacing={3}>
-          <Skeleton height="2rem" width="12rem" />
-          <Skeleton height="1.4rem" width="5rem" borderRadius="full" />
-        </HStack>
-        <Skeleton height="1.2rem" width="55%" />
-        <SkeletonText noOfLines={3} spacing={3} skeletonHeight="14px" />
-        <Skeleton height="40px" width="11rem" borderRadius="md" mt={2} />
-        <HStack spacing={1.5} wrap="wrap" pt={2}>
-          {[4, 5, 3, 6, 4].map((w, i) => (
-            <Skeleton key={i} height="1.5rem" width={`${w}rem`} borderRadius="full" />
-          ))}
-        </HStack>
-      </Stack>
-    </Box>
+    <Stack spacing={[3, 4, 6]}>
+      <Flex direction={{ base: "column", lg: "row" }} bg="card" borderRadius="2xl" overflow="hidden">
+        <Stack flex={1} justify="center" spacing={5} p={[5, 8, 10]}>
+          <HStack spacing={4}>
+            <Skeleton boxSize={14} borderRadius="xl" />
+            <Skeleton height="1.5rem" width="12rem" />
+          </HStack>
+          <Skeleton height="2.5rem" width="85%" />
+          <SkeletonText noOfLines={4} spacing={3} skeletonHeight="14px" maxW="65ch" />
+          <HStack spacing={3}>
+            <Skeleton height="40px" width="9rem" borderRadius="md" />
+            <Skeleton height="40px" width="8rem" borderRadius="md" />
+          </HStack>
+        </Stack>
+        <Box flex={{ lg: 1 }} pt={[6, 8, 12]} pl={[6, 8, 12]}>
+          <Skeleton height="100%" aspectRatio="16 / 10" borderTopLeftRadius="xl" />
+        </Box>
+      </Flex>
+      <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing={[3, 4, 6]}>
+        {[1, 2, 3, 4].map((i) => (
+          <Box key={i} p={[4, 6]} bg="card" borderRadius="2xl">
+            <HStack spacing={3}>
+              <Skeleton boxSize={10} flexShrink={0} borderRadius="lg" />
+              <Skeleton height="1.2rem" width="60%" />
+            </HStack>
+            <SkeletonText mt={4} noOfLines={2} spacing={2} skeletonHeight="12px" />
+          </Box>
+        ))}
+      </SimpleGrid>
+    </Stack>
   </Box>
 );
 

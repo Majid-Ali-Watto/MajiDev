@@ -25,7 +25,7 @@ export default function DraftButton({ project, onUse }) {
 
   return (
     <Box mt={2}>
-      <Button size="xs" variant="outline" colorScheme="teal" leftIcon={<FaMagic />} onClick={write} isLoading={isWriting} loadingText="Writing" isDisabled={!project.title}>
+      <Button size="xs" variant="soft" leftIcon={<FaMagic />} onClick={write} isLoading={isWriting} loadingText="Writing" isDisabled={!project.title}>
         {draft ? "Try again" : project.description ? "Improve with AI" : "Write with AI"}
       </Button>
       {error && (
@@ -34,7 +34,7 @@ export default function DraftButton({ project, onUse }) {
         </Text>
       )}
       {draft && (
-        <Box mt={2} p={3} borderWidth="1px" borderRadius="lg">
+        <Box mt={2} p={3} borderRadius="lg" bg="var(--field-bg)">
           <Text fontSize="xs" lineHeight="1.6" textAlign="left">
             {draft}
           </Text>

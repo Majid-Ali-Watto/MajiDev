@@ -21,7 +21,7 @@ function builtInData(key) {
   return Array.isArray(value) ? sectionData(key, value, false) : { value: Object.fromEntries(Object.entries(value).filter(([, v]) => v !== "")) };
 }
 
-// A résumé version without the names of ticked items that are hidden. "None ticked" means all, so a version left with
+// A resume version without the names of ticked items that are hidden. "None ticked" means all, so a version left with
 // nothing keeps one name that matches no item.
 function publicResume(resume, { skills, experience, projects }) {
   const visible = {
@@ -124,9 +124,8 @@ export async function loadBackup(stored) {
 
 // Stores an uploaded image (a data URL) as its own document, images/{id}, and returns the "upload:{id}" reference a content
 // field keeps. A replaced or removed image's document stays behind (nothing refers to it); it is small and can be deleted
-// in the Firebase console.
-export async function saveImage(dataUrl) {
-  const id = crypto.randomUUID();
+// in the Firebase console. `id` is given only for a picture with a fixed id (admin/CoverImages).
+export async function saveImage(dataUrl, id = crypto.randomUUID()) {
   await setDoc(doc(db, "images", id), { data: dataUrl });
   return uploadedImageRef(id);
 }

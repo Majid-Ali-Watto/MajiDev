@@ -1,6 +1,7 @@
 export const experienceData = [
   {
     company: "AZM Development",
+    link: "https://www.linkedin.com/company/azm-development/",
     location: "Islamabad",
     role: "Senior Software Engineer (I)",
     startDate: "2025-09-15",
@@ -77,6 +78,7 @@ export const experienceData = [
   },
   {
     company: "Aslase Pvt Ltd",
+    link: "https://www.linkedin.com/company/aslase/",
     location: "Lahore",
     role: "Full Stack Web Developer",
     startDate: "2025-04-25",
@@ -113,6 +115,7 @@ export const experienceData = [
   },
   {
     company: "Teresol Pvt Ltd",
+    link: "https://www.linkedin.com/company/teresolpvtltd/",
     location: "Islamabad",
     role: "Full Stack Web Developer",
     startDate: "2022-10-24",
@@ -125,13 +128,13 @@ export const experienceData = [
         description: [
           {
             description:
-              "Led front-end migration of Bank Al-Habib's core banking system from legacy Java to Vue.js and React.js.",
-            highlightQuery: ["Vue.js", "React.js", "Bank Al-Habib Limited"],
+              "Worked in the team that migrated Bank Al-Habib's core banking system from legacy Java to Vue.js and React.js.",
+            highlightQuery: ["Vue.js", "React.js", "Bank Al-Habib"],
           },
           {
             description:
-              "Architected Micro Front-end infrastructure using Module Federation to enable independent team deployments.",
-            highlightQuery: ["Micro Front-ends", "Module Federation"],
+              "Helped build the micro front-end setup with Module Federation, so teams could deploy independently.",
+            highlightQuery: ["micro front-end", "Module Federation"],
           },
           {
             description:
@@ -145,8 +148,8 @@ export const experienceData = [
           },
           {
             description:
-              "Worked in Agile/Scrum environment and mentored junior developers on front-end best practices.",
-            highlightQuery: ["Agile", "Scrum", "mentoring"],
+              "Worked in an Agile/Scrum team, guided teammates on front-end best practices and trained new joiners.",
+            highlightQuery: ["Agile", "Scrum", "guided teammates", "trained new joiners"],
           },
         ],
       },

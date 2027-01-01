@@ -3,10 +3,10 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { loadContent } from "../hooks/useContent";
 
-// Sections components/PrintResume reads (settings first); fetched only when someone opens the résumé picker or prints
+// Sections components/PrintResume reads (settings first); fetched only when someone opens the resume picker or prints
 export const RESUME_SECTIONS = ["settings", "about", "experience", "education", "skills", "projects"];
 
-// Renders the résumé version `resume` (an item of the Résumés section; {} = everything) off-page and prints it.
+// Renders the resume version `resume` (an item of the Resumes section; {} = everything) off-page and prints it.
 // Content comes from this visit's fetch, so it is the latest saved in /admin.
 export default async function printResume(resume = {}) {
   const [{ default: PrintResume }, [settings]] = await Promise.all([import("../components/PrintResume"), loadContent(RESUME_SECTIONS)]);

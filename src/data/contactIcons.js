@@ -59,4 +59,22 @@ export const contactIcons = {
   TbFileCv,
 };
 
+// Brand colours, or [light mode, dark mode] where one shade doesn't show on both; an icon that isn't here takes the accent
+export const contactColors = {
+  FaDiscord: ["#5865f2", "#8c95ff"],
+  FaFacebook: ["#1877f2", "#4a97ff"],
+  FaGitlab: ["#e24329", "#fc6d26"],
+  FaInstagram: ["#d62976", "#f0569a"],
+  FaLinkedin: ["#0a66c2", "#71b7fb"],
+  FaNpm: ["#cb3837", "#ff6b62"],
+  FaReddit: "#ff4500",
+  FaStackOverflow: "#f48024",
+  FaTelegram: ["#1d8dc4", "#3db2ec"],
+  FaWhatsapp: ["#128c4b", "#25d366"],
+  FaYoutube: ["#e60000", "#ff4e45"],
+  FaGithub: ["#181717", "#ffffff"],
+  FaMedium: ["#000000", "#ffffff"],
+  TbBrandUpwork: ["#108a00", "#3ecf2b"],
+};
+
 export const FallbackContactIcon = FaLink;

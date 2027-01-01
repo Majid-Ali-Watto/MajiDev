@@ -12,7 +12,7 @@ export default function ThemeToggleButton() {
 	const reduceMotion = usePrefersReducedMotion();
 	const [isAnimating, setIsAnimating] = useState(false);
 	const timers = useRef([]);
-	const overlayColor = colorMode === "light" ? "#1A202C" : "#FFFFFF";
+	const overlayColor = colorMode === "light" ? "#1b1d20" : "#FFFFFF";
 
 	useEffect(() => {
 		const pending = timers;

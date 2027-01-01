@@ -23,7 +23,13 @@ function isMentioned(skill, text) {
   return new RegExp(`(?<!\\w)${pattern}(?!\\w)`, "i").test(text);
 }
 
-// The résumé version for a job: of those that show nearly all the skills it names, the one with the fewest others.
+// The labels of the `skills` section that `text` names
+export function mentionedSkills(text, skills) {
+  const labels = [...new Set(skills.flatMap(({ items }) => items.map(({ label }) => label)))].filter((label) => isMentioned(label, text));
+  return labels.filter((label) => !labels.some((other) => other.startsWith(`${label} `))); // not GitHub for GitHub Actions
+}
+
+// The resume version for a job: of those that show nearly all the skills it names, the one with the fewest others.
 // `skills` = every skill label; a version with none ticked shows them all.
 export function pickResume(job, resumes, skills) {
   const wanted = skills.filter((skill) => isMentioned(skill, job));

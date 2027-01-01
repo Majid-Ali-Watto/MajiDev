@@ -6,7 +6,7 @@ import { forSite } from "../data/siteContent";
 const BOT_SOURCES = ["about", "settings", "contacts", "experience", "education", "skills", "projects", "services", "blogs", "packages", "company"];
 
 // Presentation-only fields: the bot can't use them, and they blur its search
-const SKIP = new Set(["imageBase64", "imgURL", "favicon", "brandName", "defaultTheme", "icon", "color", "colorScheme", "highlightQuery", "visible", "action", "includeInResume"]);
+const SKIP = new Set(["imageBase64", "imgURL", "previewURL", "imgCaption", "imgSource", "favicon", "brandName", "defaultTheme", "icon", "color", "colorScheme", "highlightQuery", "visible", "action", "includeInResume", "shots"]);
 
 function compact(name, value) {
   if (SKIP.has(name) || value === "" || value === null) return undefined;

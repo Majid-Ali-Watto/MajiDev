@@ -19,8 +19,6 @@ import JobMatch from "./JobMatch";
 const MAX_LENGTH = 6000;
 const MAX_MESSAGES = 7; // odd, so the conversation sent always starts with a question
 
-// The site's accent gradient, dark enough for white text
-const ACCENT = "linear(to-br, teal.600, purple.600)";
 const appear = keyframes`from { opacity: 0; transform: translateY(12px); }`;
 const bounce = keyframes`0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); }`;
 const reduceMotion = { "@media (prefers-reduced-motion: reduce)": { animation: "none" } };
@@ -107,7 +105,6 @@ function closeMarkup(text) {
 }
 
 function Bubble({ role, children, ...box }) {
-  const assistantBg = useColorModeValue("gray.100", "whiteAlpha.100");
   const mine = role === "user";
   return (
     <Box
@@ -119,7 +116,7 @@ function Bubble({ role, children, ...box }) {
       borderRadius="2xl"
       borderBottomRightRadius={mine ? "sm" : undefined}
       borderBottomLeftRadius={mine ? undefined : "sm"}
-      bg={mine ? "teal.600" : assistantBg}
+      bg={mine ? "teal.500" : "tile"}
       color={mine ? "white" : undefined}
       fontSize="sm"
       lineHeight="1.6"
@@ -171,7 +168,7 @@ function Typing() {
 }
 
 // The small buttons to tap in the chat; as wide as their text
-const CHIP = { size: "xs", variant: "outline", h: "auto", minH: 7, px: 2.5, py: 1, borderRadius: "2xl", fontWeight: "500", lineHeight: "1.4", whiteSpace: "normal", textAlign: "start" };
+const CHIP = { size: "xs", variant: "soft", h: "auto", minH: 7, px: 2.5, py: 1, borderRadius: "2xl", fontWeight: "500", lineHeight: "1.4", whiteSpace: "normal", textAlign: "start" };
 
 const MAX_NEXT = 3;
 
@@ -235,7 +232,6 @@ export default function ChatBot() {
   const answering = useRef(null); // the AbortController of the answer being written
   const isPlaced = useRef(false); // the latest question is at the top of the list
   const openResumePicker = useResumePicker();
-  const panelBg = useColorModeValue("white", "gray.800");
   const scrollbar = useColorModeValue("gray.300", "whiteAlpha.300");
 
   useEffect(() => {
@@ -365,7 +361,7 @@ export default function ChatBot() {
         borderRadius="full"
         fontSize="sm"
         color="white"
-        bgGradient={ACCENT}
+        bg="teal.500"
         shadow="lg"
         transition="transform 0.2s ease, box-shadow 0.2s ease"
         _hover={{ transform: "translateY(-2px)", shadow: "xl" }}
@@ -393,23 +389,32 @@ export default function ChatBot() {
         inset={{ base: 0, sm: "auto 1rem 4rem auto" }}
         w={{ sm: isWide ? "min(48rem, calc(100vw - 2rem))" : "26rem" }}
         h={{ base: "100dvh", sm: isWide ? "calc(100dvh - 9rem)" : "min(42rem, calc(100dvh - 9rem))" }}
-        bg={panelBg}
-        borderWidth={{ sm: "1px" }}
+        bg="card"
         borderRadius={{ sm: "2xl" }}
         shadow="2xl"
+        _dark={{ shadow: "dark-lg" }}
         overflow="hidden"
         animation={`${appear} 0.2s ease-out`}
         sx={reduceMotion}
       >
-        <Flex align="center" gap={1} pl={4} pr={2} py={2.5} borderBottomWidth="1px">
-          <Flex boxSize={9} mr={2} flexShrink={0} align="center" justify="center" borderRadius="full" color="white" bgGradient={ACCENT}>
+        <Flex
+          align="center"
+          gap={1}
+          pl={4}
+          pr={2}
+          py={2.5}
+          color="white"
+          bg="teal.500"
+          sx={{ ".chakra-button": { color: "white", _hover: { bg: "whiteAlpha.300" }, _active: { bg: "whiteAlpha.400" } } }}
+        >
+          <Flex boxSize={9} mr={2} flexShrink={0} align="center" justify="center" borderRadius="full" bg="whiteAlpha.300">
             <FaCommentDots />
           </Flex>
           <Box flex="1" minW={0} lineHeight="1.3">
             <Text fontSize="sm" fontWeight="700" textAlign="left" noOfLines={1}>
               Ask about Majid
             </Text>
-            <Text fontSize="xs" opacity={0.7} textAlign="left" noOfLines={1} title={remaining === null ? undefined : "Messages left today"}>
+            <Text fontSize="xs" opacity={0.9} textAlign="left" noOfLines={1} title={remaining === null ? undefined : "Messages left today"}>
               {remaining === null ? "AI assistant" : `AI · ${remaining} ${remaining === 1 ? "message" : "messages"} left`}
             </Text>
           </Box>
@@ -503,8 +508,7 @@ export default function ChatBot() {
               right={4}
               size="sm"
               isRound
-              variant="outline"
-              bg={panelBg}
+              bg="tile"
               shadow="md"
               onClick={scrollToEnd}
             />

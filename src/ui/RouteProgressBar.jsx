@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-// teal.400 → purple.500, the brand gradient used across the site
 const style = {
   position: "fixed",
   top: 0,
@@ -10,8 +9,7 @@ const style = {
   zIndex: 1100,
   pointerEvents: "none",
   transformOrigin: "left",
-  background: "linear-gradient(to right, #38B2AC, #805AD5)",
-  boxShadow: "0 0 10px rgba(56, 178, 172, 0.6)",
+  background: "var(--accentColor)",
 };
 
 // A line that sweeps across the top of the window on each page change. App renders it keyed by path inside an

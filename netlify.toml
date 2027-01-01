@@ -3,6 +3,17 @@
   publish = "dist"
   ignore = "exit 0"
 
+# Pages that became part of another one (also in App.jsx, for links inside the site)
+[[redirects]]
+  from = "/education"
+  to = "/experience#education"
+  status = 301
+
+[[redirects]]
+  from = "/packages"
+  to = "/projects#packages"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -22,6 +33,7 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Cross-Origin-Opener-Policy = "same-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
 # Vite puts a content hash in every file name under /assets, so a changed file always has a new URL

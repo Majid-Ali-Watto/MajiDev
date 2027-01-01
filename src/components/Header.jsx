@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { FiArrowRight } from "react-icons/fi";
@@ -7,11 +7,13 @@ import { navLinks } from "../data/nav-links";
 import { siteUrl } from "../data/generic-data";
 import useContent from "../hooks/useContent";
 import { motion, AnimatePresence } from "framer-motion";
+import NavTab from "../ui/NavTab";
 
 function Header() {
   const { brandName } = useContent("settings");
   const [burger, setBurger] = useState(false);
   const { pathname } = useLocation();
+  const headerRef = useRef(null);
 
   // Close the mobile menu after navigating
   useEffect(() => {
@@ -27,15 +29,11 @@ function Header() {
       <ul className="nav-links">
         {navLinks.map((item, index) => {
           return (
-            <motion.li
-              key={index}
-              whileHover={{ scale: 1.1 }}
-              transition={{ duration: 0.2 }}
-            >
-              <NavLink to={item.path} end>
+            <li key={index}>
+              <NavLink to={item.path} end={item.path === "/"}>
                 {item.pathTitle}
               </NavLink>
-            </motion.li>
+            </li>
           );
         })}
       </ul>
@@ -43,12 +41,13 @@ function Header() {
   }
 
   return (
-    <header className="header">
+    <header className="header" ref={headerRef}>
       <div className="logo">
         <h1 style={{ cursor: "pointer" }} onClick={openLink}>
           {brandName}
         </h1>
       </div>
+      <NavTab headerRef={headerRef} />
       <nav className="nav-links">
         <Links />
       </nav>
@@ -79,7 +78,7 @@ function Header() {
               <ul className="mobile-menu-list">
                 {navLinks.map((item, index) => (
                   <li key={item.path} className="mobile-menu-item">
-                    <NavLink to={item.path} end className="mobile-menu-link">
+                    <NavLink to={item.path} end={item.path === "/"} className="mobile-menu-link">
                       <span className="mobile-menu-index">
                         {String(index + 1).padStart(2, "0")}
                       </span>

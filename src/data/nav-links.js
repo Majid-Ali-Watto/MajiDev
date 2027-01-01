@@ -17,10 +17,6 @@ export const navLinks = [
 		path: "/services"
 	},
 	{
-		pathTitle: "Venture",
-		path: "/venture"
-	},
-	{
 		pathTitle: "Projects",
 		path: "/projects"
 	},
@@ -29,12 +25,8 @@ export const navLinks = [
 		path: "/blogs"
 	},
 	{
-		pathTitle: "Packages",
-		path: "/packages"
-	},
-	{
-		pathTitle: "Education",
-		path: "/education"
+		pathTitle: "Venture",
+		path: "/venture"
 	},
 	{
 		pathTitle: "Contact",

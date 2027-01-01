@@ -6,7 +6,6 @@ import { RichText } from "./ChatAnswer";
 
 // The box to write in, with what the visitor needs to know around it
 export default function ChatComposer({ inputRef, draft, onDraft, maxLength, isJob, onLeaveJob, isWaiting, onSend, onStop, error, isUsedUp, isNew, isWide, onNavigate }) {
-  const inputBg = useColorModeValue("gray.50", "whiteAlpha.50");
   const errorBg = useColorModeValue("red.50", "rgba(254, 178, 178, 0.12)");
   const errorColor = useColorModeValue("red.700", "red.200");
 
@@ -22,9 +21,8 @@ export default function ChatComposer({ inputRef, draft, onDraft, maxLength, isJo
     <Box
       as="form"
       px={3}
-      pt={3}
+      pt={1}
       pb={2.5}
-      borderTopWidth="1px"
       onSubmit={(e) => {
         e.preventDefault();
         onSend();
@@ -43,11 +41,10 @@ export default function ChatComposer({ inputRef, draft, onDraft, maxLength, isJo
       <Box
         p={1.5}
         pl={3.5}
-        bg={inputBg}
-        borderWidth="1px"
+        bg="tile"
         borderRadius="2xl"
-        transition="border-color 0.2s ease, box-shadow 0.2s ease"
-        _focusWithin={{ borderColor: "teal.400", boxShadow: "0 0 0 1px var(--chakra-colors-teal-400)" }}
+        transition="box-shadow 0.2s ease"
+        _focusWithin={{ boxShadow: "0 0 0 2px var(--chakra-colors-teal-400)" }}
       >
         {isJob && (
           <Tag mt={1} mb={1} ml={-1} size="sm" colorScheme="teal" borderRadius="full">
@@ -90,8 +87,8 @@ export default function ChatComposer({ inputRef, draft, onDraft, maxLength, isJo
             isRound
             flexShrink={0}
             color="white"
-            bg="teal.600"
-            _hover={{ bg: "teal.500", _disabled: { bg: "teal.600" } }}
+            bg="teal.500"
+            _hover={{ bg: "teal.600", _disabled: { bg: "teal.500" } }}
             isDisabled={!isWaiting && !draft.trim()}
             onClick={(e) => isWaiting && e.detail < 2 && onStop()} // not the second half of a double click on Send
           />

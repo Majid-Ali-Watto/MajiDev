@@ -19,11 +19,9 @@ function PageLink({ link, label, direction }) {
       px={3}
       py={2}
       borderRadius="lg"
-      borderWidth="1px"
-      borderColor="rgba(56, 178, 172, 0.25)"
-      bgGradient="linear(135deg, rgba(56, 178, 172, 0.06), rgba(128, 90, 213, 0.06))"
-      transition="border-color 0.25s, transform 0.25s"
-      _hover={{ borderColor: "teal.400", transform: "translateY(-1px)" }}
+      bg="panel"
+      transition="transform 0.25s"
+      _hover={{ transform: "translateY(-1px)" }}
     >
       <Text as="span" fontSize="2xs" textTransform="uppercase" letterSpacing="wider" opacity={0.6}>
         {label}

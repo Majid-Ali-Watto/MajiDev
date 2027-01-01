@@ -23,12 +23,12 @@ export default function Welcome() {
 			flexDirection="column"
 			alignItems="center"
 			justifyContent="center"
-			bg="#1a1a2e"
+			bg="#121315"
 			zIndex={9999}
 		>
 			{/* Terminal window */}
 			<Box
-				bg="#0d1117"
+				bg="#1b1d20"
 				borderRadius="lg"
 				overflow="hidden"
 				width={{ base: "90%", md: "500px" }}
@@ -38,7 +38,7 @@ export default function Welcome() {
 			>
 				{/* Title bar */}
 				<Box
-					bg="#161b22"
+					bg="#26292d"
 					px={4}
 					py={2}
 					display="flex"
@@ -50,17 +50,17 @@ export default function Welcome() {
 					<Box w={3} h={3} borderRadius="full" bg="#ff5f56" />
 					<Box w={3} h={3} borderRadius="full" bg="#ffbd2e" />
 					<Box w={3} h={3} borderRadius="full" bg="#27c93f" />
-					<Text fontSize="xs" color="gray.500" ml={3} fontFamily="monospace">
+					<Text fontSize="xs" color="gray.500" ml={3}>
 						~/portfolio
 					</Text>
 				</Box>
 
 				{/* Terminal content */}
-				<Box p={5} fontFamily="'Fira Code', monospace" fontSize="sm">
-					<Text color="green.400" mb={2}>
-						<Text as="span" color="cyan.400">majid</Text>
+				<Box p={5} fontSize="sm">
+					<Text color="teal.300" mb={2}>
+						<Text as="span" color="teal.300">majid</Text>
 						<Text as="span" color="gray.500">@</Text>
-						<Text as="span" color="purple.400">dev</Text>
+						<Text as="span" color="teal.300">dev</Text>
 						<Text as="span" color="gray.500"> ~ $ </Text>
 						<Text as="span" color="gray.100">npm run portfolio</Text>
 					</Text>
@@ -74,11 +74,11 @@ export default function Welcome() {
 					</Text>
 
 					<Box display="flex" alignItems="center">
-						<Text color="green.400" mr={1}>
+						<Text color="teal.300" mr={1}>
 							&gt;
 						</Text>
 						<Text
-							color="green.300"
+							color="gray.100"
 							overflow="hidden"
 							whiteSpace="nowrap"
 							animation={`${typing} 2s steps(20) infinite`}
@@ -86,7 +86,7 @@ export default function Welcome() {
 							initializing portfolio...
 						</Text>
 						<Text
-							color="green.300"
+							color="gray.100"
 							animation={`${blink} 1s step-end infinite`}
 							ml="1px"
 						>

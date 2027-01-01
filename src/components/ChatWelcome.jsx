@@ -5,10 +5,10 @@ import { FaBriefcase, FaChevronRight, FaFileAlt } from "react-icons/fa";
 import useStarters from "../hooks/useStarters";
 
 function Action({ icon, title, children, onClick }) {
-  const hoverBg = useColorModeValue("teal.50", "whiteAlpha.100");
+  const hoverBg = useColorModeValue("teal.100", "whiteAlpha.300");
   return (
     <Button
-      variant="outline"
+      bg="tile"
       h="auto"
       p={3}
       borderRadius="xl"
@@ -17,7 +17,7 @@ function Action({ icon, title, children, onClick }) {
       whiteSpace="normal"
       lineHeight="1.4"
       fontSize="xs"
-      _hover={{ bg: hoverBg, borderColor: "teal.400" }}
+      _hover={{ bg: hoverBg }}
       onClick={onClick}
     >
       <Icon as={icon} color="teal.400" mr={2} verticalAlign="-0.15em" />
@@ -68,7 +68,7 @@ export default function ChatWelcome({ onMatchJob, onResume, onPick }) {
         <Action icon={FaBriefcase} title="Match a job" onClick={onMatchJob}>
           See how it fits
         </Action>
-        <Action icon={FaFileAlt} title="Get résumé" onClick={onResume}>
+        <Action icon={FaFileAlt} title="Get resume" onClick={onResume}>
           Choose a version
         </Action>
       </SimpleGrid>

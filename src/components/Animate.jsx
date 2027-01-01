@@ -17,13 +17,15 @@ export default function AnimatedText() {
   return (
     <Box
       className="typing-container"
-      display="inline-block"
+      mt={2}
+      width="fit-content"
       overflow="hidden"
       whiteSpace={["normal", "nowrap"]}
       position="relative"
       fontSize={["md", "lg", "2xl"]}
       fontWeight="bold"
-      textAlign="center"
+      color="teal.500"
+      _dark={{ color: "teal.300" }}
       maxW="100%"
     >
       <Text

@@ -8,7 +8,7 @@ export const SECTION_DOC = "content";
 
 // Keys that read only some fields of a section's document (a Firestore field mask), each fetched and cached on its own.
 // The about section holds the profile photo as a data URL of up to ~700 kB: `photo` is that field alone, and `about` is
-// everything else, so the intro text and the résumé never wait for, download, or re-cache the photo.
+// everything else, so the intro text and the resume never wait for, download, or re-cache the photo.
 const PHOTO_FIELD = "imageBase64";
 const PARTS = {
   about: { section: "about", fields: Object.keys(siteContent.about).filter((name) => name !== PHOTO_FIELD) },
@@ -123,6 +123,11 @@ export default function useContent(key) {
   if (value === PENDING) throw load(key);
   return value;
 }
+
+// After /admin saves a section: the next read of it in this tab (a resume preview) fetches it again
+export const forgetContent = (key) => {
+  delete loads[key];
+};
 
 // Starts fetching these sections (all at once) and resolves to their values, in order, once every one is available.
 export function loadContent(keys) {

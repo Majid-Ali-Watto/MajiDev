@@ -17,8 +17,10 @@ import {
   HeaderSkeleton,
   IntroSkeleton,
   TimelineSkeleton,
+  ProjectDetailsSkeleton,
   SkillsSkeleton,
   CardGridSkeleton,
+  FeatureCardsSkeleton,
   FooterSkeleton,
   CompanySkeleton,
   ContactSkeleton,
@@ -33,9 +35,8 @@ const MyIntro = lazyWithReload(() => import("./components/Intro"));
 const Projects = lazyWithReload(() => import("./components/Projects"));
 const Services = lazyWithReload(() => import("./components/Services"));
 const Company = lazyWithReload(() => import("./components/Company"));
-const Packages = lazyWithReload(() => import("./components/Packages"));
+const ProjectDetails = lazyWithReload(() => import("./components/ProjectDetails"));
 const Blogs = lazyWithReload(() => import("./components/Blogs"));
-const Education = lazyWithReload(() => import("./components/Education"));
 const Footer = lazyWithReload(() => import("./components/Footer"));
 const Skills = lazyWithReload(() => import("./components/Skills"));
 const Experience = lazyWithReload(() => import("./components/Experience"));
@@ -51,14 +52,13 @@ function Reveal({ children }) {
 }
 Reveal.propTypes = { children: PropTypes.node.isRequired };
 
-function HOC({ children, style, alt, page, fallback = CardGridSkeleton }) {
-  const className = [page && "page", alt && "section-alt"].filter(Boolean).join(" ");
+function HOC({ children, style, page, fallback = CardGridSkeleton }) {
   const pageMotion = usePageMotion();
   const Shell = page ? motion.div : "div";
   return (
     // The section shell stays mounted while its content loads, so the skeleton fills the same card the content will.
     // A page's shell carries the route transition, so the page animates in first and then shows its skeleton if needed.
-    <Shell style={style} className={className} {...(page && pageMotion)}>
+    <Shell style={style} className={page ? "page" : undefined} {...(page && pageMotion)}>
       <Suspense fallback={fallback}>
         <Reveal>{children}</Reveal>
       </Suspense>
@@ -68,7 +68,6 @@ function HOC({ children, style, alt, page, fallback = CardGridSkeleton }) {
 HOC.propTypes = {
   children: PropTypes.node.isRequired,
   style: PropTypes.object,
-  alt: PropTypes.bool,
   page: PropTypes.bool,
   fallback: PropTypes.node,
 };
@@ -96,21 +95,20 @@ function App() {
       fallback: IntroSkeleton,
       element: <MyIntro Contact={Contact} />,
     },
-    { path: "/experience", title: "Experience", sections: ["experience"], fallback: TimelineSkeleton, element: <Experience /> },
+    { path: "/experience", title: "Experience", sections: ["experience", "skills", "education"], fallback: TimelineSkeleton, element: <Experience /> },
     { path: "/skills", title: "Skills", sections: ["skills"], fallback: SkillsSkeleton, element: <Skills /> },
-    { path: "/services", title: "Services", sections: ["services"], fallback: CardGridSkeleton, element: <Services /> },
+    { path: "/services", title: "Services", sections: ["services", "skills"], fallback: FeatureCardsSkeleton, element: <Services /> },
+    { path: "/projects", title: "Projects", sections: ["projects", "packages"], fallback: CardGridSkeleton, element: <Projects /> },
+    { path: "/projects/:slug", title: "Projects", sections: ["projects"], fallback: ProjectDetailsSkeleton, element: <ProjectDetails /> },
+    { path: "/blogs", title: "Blogs", sections: ["blogs"], fallback: FeatureCardsSkeleton, element: <Blogs /> },
     { path: "/venture", title: "Venture", sections: ["company"], fallback: CompanySkeleton, element: <Company /> },
-    { path: "/projects", title: "Projects", sections: ["projects"], fallback: CardGridSkeleton, element: <Projects /> },
-    { path: "/blogs", title: "Blogs", sections: ["blogs"], fallback: CardGridSkeleton, element: <Blogs /> },
-    { path: "/packages", title: "Packages", sections: ["packages"], fallback: CardGridSkeleton, element: <Packages /> },
-    { path: "/education", title: "Education", sections: ["education"], fallback: TimelineSkeleton, element: <Education /> },
     { path: "/contact", title: "Contact", sections: ["contacts"], fallback: ContactSkeleton, element: <ContactPage /> },
   ];
 
   // Start every request this page needs at once, alongside its code download, instead of one after another as components
-  // suspend. Requests are shared and made once, so repeating this on every render is free. `settings` is the layout's.
+  // suspend. Requests are shared and made once, so repeating this on every render is free. `settings` and `contacts` are the layout's.
   const page = pages.find(({ path }) => matchPath(path, pathname));
-  loadContent(["settings", ...(page?.sections ?? [])]);
+  loadContent(["settings", "contacts", ...(page?.sections ?? [])]);
 
   return (
     <ResumePickerContext.Provider value={openResumePicker}>
@@ -134,7 +132,7 @@ function App() {
                 path={path}
                 element={
                   <>
-                    <HOC page alt={path !== "/"} fallback={fallback}>
+                    <HOC page fallback={fallback}>
                       <Helmet_SEO heading={title} />
                       {element}
                     </HOC>
@@ -143,6 +141,9 @@ function App() {
                 }
               />
             ))}
+            {/* Pages that became part of another one; netlify.toml redirects them too */}
+            <Route path="/education" element={<Navigate to="/experience#education" replace />} />
+            <Route path="/packages" element={<Navigate to="/projects#packages" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AnimatePresence>

@@ -1,12 +1,13 @@
-import { FaAddressBook, FaBriefcase, FaConciergeBell, FaFileAlt, FaGithub, FaGraduationCap, FaNpm, FaPalette, FaPenNib, FaProjectDiagram, FaQuestionCircle, FaRocket, FaTools, FaUser } from "react-icons/fa";
+import { FaAddressBook, FaBriefcase, FaConciergeBell, FaFileAlt, FaGithub, FaGraduationCap, FaNpm, FaPalette, FaPenNib, FaPrint, FaProjectDiagram, FaQuestionCircle, FaRocket, FaTools, FaUser } from "react-icons/fa";
 import { contactIcons } from "../data/contactIcons";
-import { isHidden } from "../data/siteContent";
+import { projectTypes } from "../data/projectTypes";
+import { isHidden, siteContent } from "../data/siteContent";
 import { skillIcons } from "../data/skillIcons";
+import printResume from "../utils/printResume";
 import { README_SECTIONS } from "./githubReadme";
 
 const iconOptions = Object.keys(skillIcons);
 const contactIconOptions = Object.keys(contactIcons);
-const colorOptions = ["teal", "purple", "blue", "orange", "green", "red", "pink", "cyan", "yellow", "gray"];
 
 const text = (name, label, extra) => ({ type: "text", name, label, ...extra });
 const area = (name, label, extra) => ({ type: "textarea", name, label, ...extra });
@@ -29,7 +30,13 @@ const cardFields = {
     cardImage(projectImageHint),
     area("description", "Description", { required: true, draft: true }), // offers to have the AI write it
     tags("stack", "Tech stack"),
+    { type: "select", name: "category", label: "Type", options: [{ value: "", label: "Not set" }, ...projectTypes], hint: "Its filter on the Projects page" },
     { type: "boolean", name: "includeInResume", label: "Include in printed resume" },
+    area("problem", "Project page: the problem", { hint: "Gives the project its own page with the fields below. Blank: no page, only its card" }),
+    area("solution", "Project page: what you built"),
+    { type: "list", name: "highlights", label: "Project page: key decisions", titleKey: "title", fields: [text("title", "Title", { required: true }), area("text", "Text", { required: true })] },
+    { type: "list", name: "shots", label: "Project page: screenshots", titleKey: "caption", fields: [cardImage(imageHint), text("caption", "Caption")] },
+    text("status", "Project page: where it stands", { hint: "Like: Open source, at version 1.2" }),
   ],
   services: [
     text("title", "Title", { required: true }),
@@ -40,6 +47,9 @@ const cardFields = {
   blogs: [
     text("title", "Title", { required: true }),
     text("link", "Blog URL", { required: true }),
+    text("date", "Published on", { hint: "Like 2025-08-21. Shown as Aug 2025" }),
+    text("readTime", "Reading time", { hint: "Like 4 min read" }),
+    tags("stack", "Topics"),
     cardImage(imageHint),
     area("description", "Description", { required: true }),
   ],
@@ -47,6 +57,9 @@ const cardFields = {
     text("title", "Title", { required: true }),
     text("link", "npm URL"),
     text("gLink", "GitHub URL"),
+    text("demoLink", "Live demo URL"),
+    text("install", "Install command", { hint: "Blank: npm install and the package's name" }),
+    tags("stack", "Works with"),
     cardImage(imageHint),
     area("description", "Description", { required: true }),
   ],
@@ -54,9 +67,8 @@ const cardFields = {
 
 const contactActionOptions = [
   { value: "link", label: "Open a link" },
-  { value: "printResume", label: "Résumé: let visitors pick a version (Résumés section)" },
+  { value: "printResume", label: "Resume: let visitors pick a version (Resumes section)" },
 ];
-const contactColorOptions = [{ value: "", label: "Default" }, ...colorOptions.filter((color) => color !== "gray").map((color) => ({ value: color, label: color }))];
 
 // kind "list": ordered array of items (order here = order on the site). kind "object": a single record.
 export const sections = [
@@ -75,6 +87,18 @@ export const sections = [
         hint: "Cropped to a square and resized in your browser. Remove it to fall back to the built-in photo.",
       },
       area("paragraph", "About paragraph", { rows: 8, hint: 'Use "Y-M-D" where the total experience should be inserted. Leave empty for the built-in text.' }),
+      {
+        type: "list",
+        name: "recommendations",
+        label: "Recommendations",
+        titleKey: "name",
+        fields: [
+          area("quote", "What they wrote", { required: true, hint: "Their own words, for example from LinkedIn, used with their permission" }),
+          text("name", "Name", { required: true }),
+          text("role", "Role", { hint: "Like: Engineering Manager, Teresol" }),
+          text("link", "Link", { hint: "Their LinkedIn profile or the recommendation" }),
+        ],
+      },
     ],
   },
   {
@@ -86,9 +110,8 @@ export const sections = [
     fields: [
       text("title", "Label", { required: true }),
       { type: "select", name: "action", label: "Button does", options: contactActionOptions },
-      text("href", "URL", { hint: "Any link: https://…, mailto:you@example.com, tel:+123…, https://wa.me/123…. Ignored for the résumé button." }),
+      text("href", "URL", { hint: "Any link: https://…, mailto:you@example.com, tel:+123…, https://wa.me/123…. Ignored for the resume button." }),
       { type: "select", name: "icon", label: "Icon", options: contactIconOptions },
-      { type: "select", name: "color", label: "Icon color", options: contactColorOptions },
     ],
   },
   {
@@ -101,6 +124,7 @@ export const sections = [
     itemTitle: (item) => [item.role, item.company].filter(Boolean).join(" @ "),
     fields: [
       text("company", "Company", { required: true }),
+      text("link", "Company LinkedIn URL", { hint: "The company's name links to it. Any web page works." }),
       text("location", "Location"),
       text("role", "Role", { required: true }),
       text("startDate", "Start date", { required: true, ...DATE }),
@@ -137,7 +161,6 @@ export const sections = [
     fields: [
       text("label", "Category", { required: true }),
       { type: "select", name: "icon", label: "Category icon", options: iconOptions },
-      { type: "select", name: "colorScheme", label: "Color", options: colorOptions },
       {
         type: "list",
         name: "items",
@@ -152,20 +175,38 @@ export const sections = [
   {
     key: "company",
     icon: FaRocket,
-    description: "The New Venture card on the home page.",
+    description: "The Venture page.",
     label: "New venture",
     kind: "object",
     fields: [
       text("name", "Name", { required: true }),
       text("link", "Link"),
+      { ...cardImage(imageHint), label: "Logo" },
+      { ...cardImage(`${imageHint}. Leave empty to show the text alone`), name: "previewURL", label: "Website screenshot" },
       text("tagline", "Tagline"),
       text("status", "Status"),
       area("description", "Description"),
+      { type: "list", name: "services", label: "What the company does", titleKey: "title", fields: [text("title", "Title", { required: true }), { type: "select", name: "icon", label: "Icon", options: iconOptions }, area("description", "Description", { rows: 2 })] },
       tags("stack", "Tech stack"),
     ],
   },
   { key: "blogs", icon: FaPenNib, description: "Articles you have written.", label: "Blogs", kind: "list", prepend: true, fields: cardFields.blogs },
   { key: "packages", icon: FaNpm, description: "Published npm packages.", label: "Packages", kind: "list", prepend: true, fields: cardFields.packages },
+  {
+    key: "education",
+    icon: FaGraduationCap,
+    description: "Degrees and schooling, newest first.",
+    label: "Education",
+    kind: "list",
+    prepend: true,
+    fields: [
+      text("degree", "Degree", { required: true }),
+      text("institution", "Institution", { required: true }),
+      text("duration", "Duration", { hint: "e.g. Batch: 2018 - 2022" }),
+      cardImage(imageHint),
+      text("imgCaption", "Image credit", { hint: "Shown when the pointer rests on the image. For someone else's photo: its author and licence" }),
+    ],
+  },
   {
     key: "settings",
     icon: FaPalette,
@@ -173,9 +214,9 @@ export const sections = [
     label: "Settings",
     kind: "object",
     fields: [
-      text("devName", "Developer name", { required: true, hint: "Shown in the intro, footer, page title and printed résumé." }),
-      { ...tags("roles", "Developer roles", "Comma separated. They rotate under your name on the home page; the first is also the résumé title."), required: true },
-      text("brandName", "Brand name", { required: true, hint: "The logo text in the site header, e.g. Majidev." }),
+      text("devName", "Developer name", { required: true, hint: "Shown in the intro, footer, page title and printed resume." }),
+      { ...tags("roles", "Developer roles", "Comma separated. They rotate under your name on the home page; the first is also the resume title."), required: true },
+      text("brandName", "Brand name", { required: true, hint: "The logo text in the site header, e.g. <Majid />" }),
       {
         type: "select",
         name: "defaultTheme",
@@ -195,14 +236,15 @@ export const sections = [
   {
     key: "resumes",
     icon: FaFileAlt,
-    description: "Versions visitors choose from when they press the résumé button. Each prints from your latest site content, limited to the skills, jobs and projects you tick, or opens a file you link.",
-    label: "Résumés",
+    description: "Versions visitors choose from when they press the resume button. Each prints from your latest site content, limited to the skills, jobs and projects you tick, or opens a file you link.",
+    label: "Resumes",
     kind: "list",
+    itemAction: { label: "Preview with the saved content", icon: FaPrint, run: printResume, isDisabled: ({ print }) => print === false },
     fields: [
       text("title", "Version name", { required: true, hint: "Shown to visitors, e.g. Frontend — React / Next.js" }),
       { type: "boolean", name: "print", label: "Print from site data (off: open the file below instead)", default: true },
-      text("url", "Résumé file URL", { requiredWhen: (item) => item.print === false, hint: "A PDF or Google Drive link. Required when printing is off." }),
-      text("role", "Title on the résumé", { hint: "Blank: the first role in Settings." }),
+      text("url", "Resume file URL", { requiredWhen: (item) => item.print === false, hint: "A PDF or Google Drive link. Required when printing is off." }),
+      text("role", "Title on the resume", { hint: "Blank: the first role in Settings." }),
       area("summary", "Professional summary", { rows: 4, hint: 'Use "Y-M-D" where the total experience should go. Blank: the About paragraph.' }),
       choices(
         "skills",
@@ -269,20 +311,34 @@ export const sections = [
       { type: "boolean", name: "hireable", label: "Available for hire" },
     ],
   },
-  {
-    key: "education",
-    icon: FaGraduationCap,
-    description: "Degrees and schooling, newest first.",
-    label: "Education",
-    kind: "list",
-    prepend: true,
-    fields: [text("degree", "Degree", { required: true }), text("institution", "Institution", { required: true }), text("duration", "Duration", { hint: "e.g. Batch: 2018 - 2022" })],
-  },
 ];
 
 // Select options are plain strings or { value, label }.
 export const optionValue = (option) => (typeof option === "string" ? option : option.value);
 export const optionLabel = (option) => (typeof option === "string" ? option : option.label);
+
+// What a list item is called, in the editor and when comparing lists
+export const itemTitle = (field, item) => (field.itemTitle ? field.itemTitle(item) : item[field.titleKey ?? field.fields[0].name]) ?? "";
+
+const isSameItem = (section, a) => (b) => itemTitle(section, a).trim() === itemTitle(section, b).trim();
+
+// Items of a section's built-in list that `list` doesn't have (none if they wouldn't all fit)
+export function missingItems(section, list) {
+  const missing = siteContent[section.key].filter((item) => !list.some(isSameItem(section, item)));
+  return list.length + missing.length > section.max ? [] : missing;
+}
+
+// `list` with those added, each after the item it follows in the built-in list; everything already there stays as it is
+export function addMissing(section, list) {
+  const next = [...list];
+  const missing = new Set(missingItems(section, list));
+  let at = 0;
+  for (const item of siteContent[section.key]) {
+    if (missing.has(item)) next.splice(at++, 0, item);
+    else at = next.findIndex(isSameItem(section, item)) + 1;
+  }
+  return next;
+}
 
 export function emptyValue(fields) {
   return Object.fromEntries(

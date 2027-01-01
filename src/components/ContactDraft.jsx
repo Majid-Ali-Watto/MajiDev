@@ -1,40 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import { Button, Flex, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Skeleton, SkeletonText, Text, Textarea } from "@chakra-ui/react";
-import { FaCheck, FaCopy, FaEnvelope, FaWhatsapp } from "react-icons/fa";
-import useContent from "../hooks/useContent";
-
-const SUBJECT = "From your portfolio";
-
-// Opens the visitor's own mail or WhatsApp with the message in it; the site sends nothing
-function SendButtons({ text }) {
-  const contacts = useContent("contacts");
-  const [copied, setCopied] = useState("");
-  const address = (start) => contacts.find(({ href }) => href?.startsWith(start))?.href.split("?")[0];
-  const [mail, whatsapp] = [address("mailto:"), address("https://wa.me/")];
-  const copy = () => navigator.clipboard.writeText(text).then(
-    () => setCopied(text),
-    () => setCopied(""),
-  );
-  return (
-    <Flex mt={4} gap={2} wrap="wrap">
-      {mail && (
-        <Button as="a" colorScheme="teal" leftIcon={<FaEnvelope />} href={`${mail}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(text.replaceAll("\n", "\r\n"))}`}>
-          Email
-        </Button>
-      )}
-      {whatsapp && (
-        <Button as="a" variant="outline" leftIcon={<FaWhatsapp />} href={`${whatsapp}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">
-          WhatsApp
-        </Button>
-      )}
-      <Button variant="ghost" leftIcon={copied === text && text ? <FaCheck /> : <FaCopy />} onClick={copy} isDisabled={!text}>
-        {copied === text && text ? "Copied" : "Copy"}
-      </Button>
-    </Flex>
-  );
-}
-SendButtons.propTypes = { text: PropTypes.string.isRequired };
+import { Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Skeleton, SkeletonText, Text, Textarea } from "@chakra-ui/react";
+import SendButtons from "../ui/SendButtons";
 
 // `draft` = the promise of the message the assistant is writing
 export default function ContactDraft({ draft, onClose }) {
