@@ -40,7 +40,7 @@ function Projects() {
 								onClick={() => setParams(type === ALL ? {} : { type }, { replace: true, preventScrollReset: true })}
 							>
 								{type}
-								<Box as="span" ml={2} fontWeight="500" opacity={0.7}>
+								<Box as="span" ml={2} fontWeight="500" opacity={type === shown ? 1 : 0.7}>
 									{type === ALL ? projects.length : countOf(type)}
 								</Box>
 							</Button>

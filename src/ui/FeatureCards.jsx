@@ -7,7 +7,7 @@ import { fadeInUp } from "../data/fadeInUpTransitionConfig";
 
 // Large cards for a page with few items (Services, Blogs, Packages): two a row, each with its whole description, unlike ui/CardsList.
 // When the count is odd, the first one takes a full row, so none is left alone at the end.
-export default function FeatureCards({ items }) {
+export default function FeatureCards({ items, headingAs = "h2" }) {
   return (
     <SimpleGrid columns={{ base: 1, md: 2 }} spacing={[3, 4, 6]}>
       {items.map(({ title, description, imgURL, meta, tags, command, actions }, index) => {
@@ -38,7 +38,7 @@ export default function FeatureCards({ items }) {
                       {meta}
                     </Text>
                   )}
-                  <Heading as="h5" size="md" textAlign="left">
+                  <Heading as={headingAs} size="md" textAlign="left">
                     {title}
                   </Heading>
                   <Text mt={3} opacity={0.85}>
@@ -76,6 +76,7 @@ export default function FeatureCards({ items }) {
 }
 
 FeatureCards.propTypes = {
+  headingAs: PropTypes.string, // one level under the heading above the cards
   items: PropTypes.arrayOf(
     PropTypes.shape({
       title: PropTypes.string,

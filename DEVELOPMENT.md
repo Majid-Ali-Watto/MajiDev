@@ -66,7 +66,7 @@ npm run lint      # ESLint, zero warnings allowed (CI fails otherwise)
 
 ```
 MajiDev/
-├── index.html                # HTML shell, meta tags, SEO
+├── index.html                # HTML shell, Home's SEO tags (the build writes a copy per page with its own)
 ├── vite.config.js            # Vite + PWA (service worker, manifest)
 ├── netlify.toml              # SPA redirect, security headers, Content-Security-Policy
 ├── firestore.rules           # Firestore rules: public read, admin-only write
@@ -181,7 +181,7 @@ MajiDev/
   **Replace the list with the built-in …** in `/admin` loads the new defaults into the editor, and Save publishes them. When only new items
   are missing, **Add it** brings in just those and keeps your edits; the sidebar marks such a section with "+1".
 - **A new section:** add its default to `src/data/siteContent.js`, its schema to `src/admin/adminSchemas.js`, its name
-  to `isSection` in `firestore.rules`, and to `BOT_SOURCES` in `src/admin/botContent.js`, then a page entry in `App.jsx` and a link in `nav-links.js`.
+  to `isSection` in `firestore.rules`, and to `BOT_SOURCES` in `src/admin/botContent.js`, then a page entry in `App.jsx` and a link with its search `description` in `nav-links.js`.
 - **A new third-party origin** (API, image host, script): add it to the Content-Security-Policy in `netlify.toml`.
 
 ## Deployment

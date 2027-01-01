@@ -1,12 +1,13 @@
 import { Box, Heading } from "@chakra-ui/react";
 import PropTypes from "prop-types";
 
-function SectionHeader({ heading, textAlign = "left" }) {
+// The page's main heading; `as="h2"` for a section further down it
+function SectionHeader({ heading, as = "h1", textAlign = "left" }) {
   return (
     <>
       <Box mb={[3, 6]} width="fit-content">
         <Heading
-          as="h4"
+          as={as}
           size="lg"
           textAlign={textAlign}
           pb={[1, 2]}
@@ -24,6 +25,7 @@ function SectionHeader({ heading, textAlign = "left" }) {
 }
 SectionHeader.propTypes = {
   heading: PropTypes.string.isRequired,
+  as: PropTypes.string,
   textAlign: PropTypes.string,
 };
 export default SectionHeader;

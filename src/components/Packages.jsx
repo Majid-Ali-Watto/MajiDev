@@ -16,8 +16,9 @@ export default function Packages() {
   const packages = useContent("packages");
   return (
     <Box as="section" id="packages" ref={ref} mt={[8, 12]} scrollMarginTop="6rem">
-      <SectionHeader heading="npm Packages" />
+      <SectionHeader as="h2" heading="npm Packages" />
       <FeatureCards
+        headingAs="h3"
         items={packages.map(({ title, description, imgURL, link, gLink, demoLink, install, stack }) => ({
           title,
           description,

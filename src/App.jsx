@@ -54,7 +54,7 @@ Reveal.propTypes = { children: PropTypes.node.isRequired };
 
 function HOC({ children, style, page, fallback = CardGridSkeleton }) {
   const pageMotion = usePageMotion();
-  const Shell = page ? motion.div : "div";
+  const Shell = page ? motion.main : "div";
   return (
     // The section shell stays mounted while its content loads, so the skeleton fills the same card the content will.
     // A page's shell carries the route transition, so the page animates in first and then shows its skeleton if needed.

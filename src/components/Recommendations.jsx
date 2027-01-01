@@ -10,7 +10,7 @@ export default function Recommendations() {
   if (!recommendations.length) return null;
   return (
     <Box as="section" mt={[8, 12]}>
-      <SectionHeader heading="Recommendations" />
+      <SectionHeader as="h2" heading="Recommendations" />
       <CardGrid>
         {recommendations.map(({ quote, name, role, link }) => (
           <Flex as="figure" key={name} direction="column" gap={4} m={0} h="100%" p={[4, 6]} layerStyle="card" borderRadius="2xl">

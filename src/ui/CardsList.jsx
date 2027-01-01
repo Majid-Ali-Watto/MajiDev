@@ -10,12 +10,12 @@ import CardText from "./CardText";
 import { previewSrc } from "../data/siteContent";
 import { projectPath } from "../utils/projectPath";
 
-function CardsList({ id, heading, list, buttons, preview, children }) {
+function CardsList({ id, heading, headingAs, list, buttons, preview, children }) {
 	const showFooter = buttons?.length > 0;
 
 	return (
 		<Element id={id} className="projects">
-			<SectionHeader heading={heading} />
+			<SectionHeader as={headingAs} heading={heading} />
 			{children}
 			<CardGrid>
 				{list.map((record) => {
@@ -36,7 +36,7 @@ function CardsList({ id, heading, list, buttons, preview, children }) {
 							{image && <CardImage src={image} alt={record.title} />}
 							<CardBody display="flex" flexDirection="column">
 								<Stack spacing={[2, 3]} flex={1}>
-									<Heading as="h4" size="md">
+									<Heading as={headingAs === "h2" ? "h3" : "h2"} size="md">
 										{record.title}
 									</Heading>
 									{record?.stack?.length > 0 && (
@@ -91,6 +91,7 @@ function CardsList({ id, heading, list, buttons, preview, children }) {
 CardsList.propTypes = {
 	id: PropTypes.string.isRequired,
 	heading: PropTypes.string.isRequired,
+	headingAs: PropTypes.string,
 	list: PropTypes.arrayOf(
 		PropTypes.shape({
 			imgURL: PropTypes.string,

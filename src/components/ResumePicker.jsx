@@ -74,7 +74,7 @@ function ResumeOptions({ onDone }) {
           <Flex
             key={`${index}-${resume.title}`}
             {...actionProps}
-            role="group"
+            data-group // for _groupHover; role="group" would hide the button's name from screen readers
             w="100%"
             align="center"
             gap={3}

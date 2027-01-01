@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { FiArrowRight } from "react-icons/fi";
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { navLinks } from "../data/nav-links";
-import { siteUrl } from "../data/generic-data";
 import useContent from "../hooks/useContent";
 import { motion, AnimatePresence } from "framer-motion";
 import NavTab from "../ui/NavTab";
@@ -19,10 +18,6 @@ function Header() {
   useEffect(() => {
     setBurger(false);
   }, [pathname]);
-
-  function openLink() {
-    window.location.href = siteUrl;
-  }
 
   function Links() {
     return (
@@ -43,9 +38,7 @@ function Header() {
   return (
     <header className="header" ref={headerRef}>
       <div className="logo">
-        <h1 style={{ cursor: "pointer" }} onClick={openLink}>
-          {brandName}
-        </h1>
+        <Link to="/">{brandName}</Link>
       </div>
       <NavTab headerRef={headerRef} />
       <nav className="nav-links">

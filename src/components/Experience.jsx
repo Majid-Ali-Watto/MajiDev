@@ -59,7 +59,7 @@ export default function Experience() {
             <motion.div initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}>
               <TimelineCard>
                 <Flex align="center" wrap="wrap" columnGap={3} rowGap={1}>
-                  <Heading as="h5" size="md" textAlign="left">
+                  <Heading as="h2" size="md" textAlign="left">
                     {job.role}
                   </Heading>
                   {isCurrent(job) && (

@@ -14,6 +14,13 @@
   to = "/projects#packages"
   status = 301
 
+# Nothing is published here. Without this, the next rule would answer with the home page, which AI agents and
+# Lighthouse then try to read as a list of this site's AI services.
+[[redirects]]
+  from = "/.well-known/*"
+  to = "/index.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

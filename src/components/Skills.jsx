@@ -31,7 +31,7 @@ const SkillPanel = ({ label, icon, items }) => (
             <Icon as={skillIcons[icon] ?? FallbackSkillIcon} boxSize={5} aria-hidden />
           </Flex>
           <Box minW={0}>
-            <Heading as="h5" size="sm" textAlign="left">
+            <Heading as="h2" size="sm" textAlign="left">
               {label}
             </Heading>
             <Text mt={1} fontSize="sm" opacity={0.7}>

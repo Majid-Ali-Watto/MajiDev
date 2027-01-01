@@ -78,7 +78,7 @@ function ContactPage() {
             <motion.div key={`${index}-${title}`} initial="hidden" animate="visible" variants={fadeInUp}>
               <Flex
                 {...linkProps}
-                role="group"
+                data-group // for _groupHover; role="group" would hide the link's name from screen readers
                 w="100%"
                 h="100%"
                 align="center"

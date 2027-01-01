@@ -697,7 +697,6 @@ a {
 
 .about h2,
 .services h2,
-.projects h2,
 .contact-form h2 {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   margin-bottom: 20px;

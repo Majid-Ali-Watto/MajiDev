@@ -14,7 +14,7 @@ const HEADING = "Featured Projects";
 // The real heading, not a grey bar: it can show at the lower edge of the first screen for as long as nobody scrolls
 const Placeholder = (
   <Box minH="30rem">
-    <SectionHeader heading={HEADING} />
+    <SectionHeader as="h2" heading={HEADING} />
   </Box>
 );
 
@@ -22,7 +22,7 @@ function Newest() {
   const projects = useContent("projects");
   return (
     <>
-      <CardsList id="featured-projects" heading={HEADING} list={projects.slice(0, SHOWN)} buttons={["Live Preview", "Visit GitHub"]} preview />
+      <CardsList id="featured-projects" heading={HEADING} headingAs="h2" list={projects.slice(0, SHOWN)} buttons={["Live Preview", "Visit GitHub"]} preview />
       <CtaBanner icon={FaFolderOpen} title={`${projects.length} projects in all`} text="AI developer tools, web apps, desktop apps and browser extensions.">
         <Button as={RouterLink} to="/projects" colorScheme="teal" flexShrink={0} rightIcon={<FaArrowRight />}>
           See all projects

@@ -13,7 +13,7 @@ const Education = () => {
 
   return (
     <Box as="section" id="education" ref={ref} mt={[8, 12]} scrollMarginTop="6rem">
-      <SectionHeader heading="Education" />
+      <SectionHeader as="h2" heading="Education" />
 
       <CardGrid>
         {educationData.map(({ degree, institution, duration, imgURL, imgCaption }, index) => (
@@ -37,7 +37,7 @@ const Education = () => {
                 </Flex>
 
                 <Box minW={0}>
-                  <Heading as="h5" size="md" lineHeight="1.3">
+                  <Heading as="h3" size="md" lineHeight="1.3">
                     {degree}
                   </Heading>
                   <HStack mt={2} color="teal.500" _dark={{ color: "teal.300" }} fontWeight="600">

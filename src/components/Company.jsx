@@ -35,7 +35,7 @@ function Company() {
                   )}
                 </Flex>
               </HStack>
-              <Heading as="h5" fontSize={["2xl", "3xl", "4xl"]} lineHeight="1.2" textAlign="left" sx={{ textWrap: "balance" }}>
+              <Heading as="h2" fontSize={["2xl", "3xl", "4xl"]} lineHeight="1.2" textAlign="left" sx={{ textWrap: "balance" }}>
                 {tagline}
               </Heading>
               <Text maxW="65ch" opacity={0.85}>
@@ -87,7 +87,7 @@ function Company() {
                     <Flex boxSize={10} flexShrink={0} align="center" justify="center" borderRadius="lg" bg="teal.500" color="white">
                       <Icon as={skillIcons[icon] ?? FallbackSkillIcon} boxSize={5} aria-hidden />
                     </Flex>
-                    <Heading as="h6" size="sm" textAlign="left">
+                    <Heading as="h3" size="sm" textAlign="left">
                       {title}
                     </Heading>
                   </HStack>

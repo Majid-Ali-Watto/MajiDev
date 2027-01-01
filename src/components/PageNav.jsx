@@ -23,7 +23,7 @@ function PageLink({ link, label, direction }) {
       transition="transform 0.25s"
       _hover={{ transform: "translateY(-1px)" }}
     >
-      <Text as="span" fontSize="2xs" textTransform="uppercase" letterSpacing="wider" opacity={0.6}>
+      <Text as="span" fontSize="2xs" textTransform="uppercase" letterSpacing="wider" opacity={0.75}>
         {label}
       </Text>
       <Text
