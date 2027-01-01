@@ -24,7 +24,7 @@ See the [Services](/services), [Skills](/skills) and [Experience](/experience) p
 
 - **AZM Development**, Senior Software Engineer (I), since September 2025: frontend with Vue.js and Nuxt.js, backend with Python, FastAPI and gRPC.
 - **Aslase Pvt Ltd**, Full Stack Web Developer, April to September 2025: a hiring and agency management platform with Vue 3 and TypeScript.
-- **Teresol Pvt Ltd**, Full Stack Web Developer, October 2022 to April 2025: worked in the team that moved Bank Al-Habib's core banking system from legacy Java to micro front-ends with Vue.js and React.js, guided teammates and trained new joiners.
+- **Teresol Pvt Ltd**, Full Stack Web Developer, October 2022 to April 2025: worked in the team that moved a major Pakistani commercial bank's core banking system from legacy Java to micro front-ends with Vue.js and React.js, guided teammates and trained new joiners.
 
 Majid has a **Bachelor of Science in Computer Science** from Quaid-I-Azam University, Islamabad.
 
@@ -45,7 +45,7 @@ See all of them on the [Projects](/projects) page.`,
     question: "Which projects show React or Vue experience?",
     answer: `**React.js**
 
-- **Bank Al-Habib Core Banking System**: legacy screens moved to micro front-ends with React.js and Vue.js. See [Experience](/experience)
+- **Core Banking System for a Major Pakistani Bank**: legacy screens moved to micro front-ends with React.js and Vue.js. See [Experience](/experience)
 - **Dockcrate**: React and Next.js. [Live](https://dockcrate.vercel.app/), [code](${devGithub}/Dockcrate)
 - **HTTP Status Codes Explorer**: Next.js and TypeScript. [Live](https://httpstatuscodesexplorer.vercel.app/), [code](${devGithub}/http-status-codes-explorer)
 - **Linux GUI Command Helper App**: React in a desktop app with Electron.js. [Code](${devGithub}/office-helper-react-vite-electron)
